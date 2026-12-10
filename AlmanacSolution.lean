@@ -1,14 +1,12 @@
--- Superpermutation Almanac batch: the explicit error after 2(n-4)!, exponent 1/20 up to a logarithm.
--- Jay Pantone's construction and proof (github.com/jaypantone/2026-10-superpermutation-asymptotics, 9ccbe66),
--- with the local positions and the transversal design of lean/Asym22, the envelope degree of lean/Asym29 and
--- the counts of lean/Asym33 and lean/Asym35; see README.md.
+-- A lower bound for 11 symbols from Theorem C (proofs/lean/lower of github.com/jhalfar/superpermutations), with
+-- the certificate 11 1305 73848 13982; its finite search is evaluated by native_decide in a compiled engine.
+-- The linking lemma is in LowerLinks.lean.
 import AlmanacDefs
-import AlmanacAdapter
+import LowerLinks
 
 namespace AlmanacSubmission
 
-/-- For every n ≥ 2904·10400²·6²⁰·4²,
-|S(n) - (n! + (n-1)! + (n-2)! + 2(n-4)!)| ≤ 214 (n-4)! (log n)^(1/10) n^(-1/20). -/
-theorem explicit_error_log20 : AlmanacAdapter.ExplicitErrorLog20 := AlmanacAdapter.explicit_error_log20
+/-- Every superpermutation on 11 symbols has length at least 43,917,906. -/
+theorem lower_eleven : Almanac.LowerBoundAt 11 43917906 := LowerLinks.lower_eleven
 
 end AlmanacSubmission
