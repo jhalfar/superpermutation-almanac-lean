@@ -1,12 +1,23 @@
--- A lower bound for 11 symbols from Theorem C (proofs/lean/lower of github.com/jhalfar/superpermutations), with
--- the certificate 11 1305 73848 13982; its finite search is evaluated by native_decide in a compiled engine.
--- The linking lemma is in LowerLinks.lean.
 import AlmanacDefs
-import LowerLinks
+import Sharp.ExplicitSubmission
 
 namespace AlmanacSubmission
 
-/-- Every superpermutation on 11 symbols has length at least 43,917,906. -/
-theorem lower_eleven : Almanac.LowerBoundAt 11 43917906 := LowerLinks.lower_eleven
+/-- For all n ≥ 2^262144 the absolute remainder around coefficient two
+is at most (n-4)! times 2^128 (log n)^13 exp(sqrt(9 log 2 log n)) / sqrt n.
+Logarithms in the error term are natural. -/
+theorem explicit_half_with_remainder :
+    ∀ n : ℕ, 262144 ≤ Nat.log 2 n →
+      (∃ w : Almanac.Word n, Almanac.IsSuperpermutation n w ∧
+        (w.length : ℝ) ≤ (Almanac.fact n : ℝ) + (Almanac.fact (n - 1) : ℝ) +
+          (Almanac.fact (n - 2) : ℝ) + 2 * (Almanac.fact (n - 4) : ℝ) +
+          (Almanac.fact (n - 4) : ℝ) * ((2 : ℝ)^128 * (Real.log n)^13 *
+            Real.exp (Real.sqrt (9 * Real.log 2 * Real.log n)) / Real.sqrt n)) ∧
+      ∀ w : Almanac.Word n, Almanac.IsSuperpermutation n w →
+        (Almanac.fact n : ℝ) + (Almanac.fact (n - 1) : ℝ) +
+          (Almanac.fact (n - 2) : ℝ) + 2 * (Almanac.fact (n - 4) : ℝ) -
+          (Almanac.fact (n - 4) : ℝ) * ((2 : ℝ)^128 * (Real.log n)^13 *
+            Real.exp (Real.sqrt (9 * Real.log 2 * Real.log n)) / Real.sqrt n) ≤ (w.length : ℝ) :=
+  TwoErasures.QuotientGrid.square_root_remainder
 
 end AlmanacSubmission

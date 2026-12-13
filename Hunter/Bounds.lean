@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Uku Raudvere
 -/
 import Hunter.Transform
+import Mathlib.Algebra.Order.Floor.Div
 
 /-!
 # The optimisation quantities (Hunter §2.6, §6)

@@ -1,6 +1,3 @@
--- Changed for Lean 4.35.0 and Mathlib 56a0058 (Almanac batch): a modified copy of PreimageChain/PortalCoordinates.lean of github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds (commit 8474c74, Copyright (c) 2026 Xiaolong Liu, CC BY 4.0).
--- Proof steps only, no statement changed (line numbers of the original): line 185: `deriving Fintype` for `PortalOrientation` is replaced by an explicit `Fintype` instance listing the six orientations. The fix follows the compatibility change that Jay Pantone
--- recorded for this file (verification/compatibility.patch of his release of 2026-10-26).
 import Hunter.ProofsChartEq
 import PreimageChain.PortalGeometry
 

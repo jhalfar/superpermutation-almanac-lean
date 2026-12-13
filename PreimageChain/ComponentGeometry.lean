@@ -1,6 +1,3 @@
--- Changed for Lean 4.35.0 and Mathlib 56a0058 (Almanac batch): a modified copy of PreimageChain/ComponentGeometry.lean of github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds (commit 8474c74, Copyright (c) 2026 Xiaolong Liu, CC BY 4.0).
--- Proof steps only, no statement changed (line numbers of the original): line 405: `ext j; simp [Hunter.ProofsLedger.IsDoor]` is replaced by `apply Finset.filter_congr; intro j hj; rfl`. The fix follows the compatibility change that Jay Pantone
--- recorded for this file (verification/compatibility.patch of his release of 2026-10-26).
 import Hunter.ProofsLedger
 import Hunter.ProofsLink2
 import PreimageChain.TerminalPortal

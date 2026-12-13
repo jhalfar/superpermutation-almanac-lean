@@ -1,47 +1,34 @@
-Superpermutation bounds in Lean: a lower bound for 11 symbols from Theorem C, with the finite search
-evaluated by native_decide (a Superpermutation Almanac batch)
+Superpermutation length with an explicit square-root error exponent
+Jakub Halfar, 2026
 
-This project contains Lean sources from four repositories and new files.
+This batch builds on Jay Pantone's Lean proof of bound 66, L-0045.
+https://superpermutations.com/b/66
+https://github.com/jaypantone/superpermutation-lean-proofs
+Commit 9259a3cb95bd8732dd8de23ada4bd58bdec4a5ba
 
-Jakub Halfar, superpermutations
-https://github.com/jhalfar/superpermutations, commit 64ab6a783731744882bc1886124faaf370fa9223
-Apache License 2.0, reproduced in licenses/jhalfar-superpermutations-LICENSE.
-Included: the modules of LowerBounds/ that Theorem C needs (from the directory proofs/lean/lower) and the modules
-of Superperm/ (from proofs/lean/words). One file was changed for the Almanac and says so at its top:
-LowerBounds/SSearch.lean (a local macro written as a local notation with the same expansion).
+SOURCE.tsv lists all Lean modules, the SHA-256 of each file in this
+batch, and its origin. L45/ denotes a path at the commit above.
+The selected files include Sweep/Grid.lean, Round4/Rate.lean and
+Round4/JoinedEndpoint.lean and the Lean 4.35 compatibility module.
+The earlier libraries include work by Jay Pantone, Jakub Halfar,
+Zach Hunter, Uku Raudvere and Xiaolong Liu. Their notices, licence
+texts and provenance records are under upstream/. The L45 README
+and changes there describe the original distribution. Paths in
+those documents refer to the original project.
 
-Zach Hunter and Uku Raudvere, superpermutations-hunter
-https://github.com/urdvr/superpermutations-hunter, commit d45222190031d162feb1f6f3cf5fe2d11fab726d
-Apache License 2.0, reproduced in licenses/hunter-superpermutations-hunter-LICENSE.
-Included: the 75 modules of Hunter/ that the proof imports.
-Hunter/ProofsGreedy.lean and Hunter/ProofsGreedy2.lean were changed for Lean 4.35.0 and the Mathlib commit
-56a005855ea17e0b0958f73ec801ae140b0a1679 (proof steps only); each says at its top what was changed.
+Sharp/Up/ redirects imports for the modified matching hypothesis.
+Sharp/Spikes.lean replaces a sufficient condition in Quantitative.Spikes
+by its matching consequence. Sharp/Program.lean and Sharp/Block.lean
+specialize Pantone's construction and extension arguments. The
+translation to the Almanac definitions follows the earlier conversion
+between the coverage definitions and between the factorials.
 
-Xiaolong Liu, superpermutations-preimage-chain-lower-bounds
-https://github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds, commit
-8474c74a15fa59b8ce55bcf6bceaaa23b9a3dca8
-Copyright (c) 2026 Xiaolong Liu.
-Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/,
-reproduced in licenses/liu-superpermutations-preimage-chain-lower-bounds-LICENSE. These files keep that licence;
-they are not relicensed.
-Included: the 75 modules of PreimageChain/ that the proof imports.
-PreimageChain/ChainGraph.lean, PreimageChain/ComponentGeometry.lean and PreimageChain/PortalCoordinates.lean
-were changed for Lean 4.35.0 and the same Mathlib commit (proof steps and one explicit Fintype instance in
-place of a derived one; no statement changed); each says at its top what was changed.
+The new proof, statement, verification file and supporting text were
+developed with OpenAI Codex. The original contributions in this batch
+are distributed under the Apache License 2.0 in LICENSE. The included
+sources retain their own terms. In particular the PreimageChain files
+remain under Xiaolong Liu's CC BY 4.0 licence as recorded in
+upstream/NOTICE and upstream/licenses/preimage-LICENSE.
 
-The five port fixes follow the compatibility changes that Jay Pantone recorded for the same files in his
-release "A polynomial error estimate for superpermutation length" (verification/compatibility.patch, Apache
-License 2.0).
-
-Jay Pantone, superperm-upper-43-80
-https://github.com/jaypantone/superperm-upper-43-80, commit c8fb7ffdd69be1375580710ae11b47a295b1f0f6
-Apache License 2.0, reproduced in licenses/pantone-superperm-upper-43-80-LICENSE.
-Included: Challenge.lean, unchanged.
-
-SOURCES.tsv lists every included file with its origin, its path in the original repository and the SHA-256 of
-the original it was copied from.
-
-New files, under the Apache License 2.0 of jhalfar/superpermutations: LB11/*.lean (the compiled search for 11
-symbols, its proof, the native_decide parts and the certificate), AlmanacSolution.lean, LowerLinks.lean,
-README.md and this NOTICE. AlmanacDefs.lean, AlmanacStatement.lean and AlmanacChallenge.lean are the Almanac's
-files (superpermutations.com), unchanged.
+AlmanacDefs.lean, AlmanacStatement.lean and AlmanacChallenge.lean are
+the unchanged Almanac scaffold files from the checked commit.

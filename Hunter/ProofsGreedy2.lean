@@ -1,6 +1,3 @@
--- Changed for Lean 4.35.0 and Mathlib 56a0058 (Almanac batch): a modified copy of Hunter/ProofsGreedy2.lean of github.com/urdvr/superpermutations-hunter (commit d452221, Apache License 2.0).
--- Proof steps only, no statement changed (line numbers of the original): line 366: `show ...[t]'_` is replaced by `change ...[t]'(by simpa using ht)`. The fix follows the compatibility change that Jay Pantone
--- recorded for this file (verification/compatibility.patch of his release of 2026-10-26).
 /-
 Copyright (c) 2026 Uku Raudvere. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.

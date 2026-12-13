@@ -3,7 +3,14 @@ Copyright (c) 2026 Uku Raudvere. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Uku Raudvere
 -/
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Data.List.Rotate
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Order.Lattice.Nat
+import Lean435Compatibility
 
 /-!
 # Permutation words, overlap weight, and the successor edges (Hunter §2.2)
