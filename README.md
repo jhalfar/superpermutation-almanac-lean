@@ -7,22 +7,25 @@ Each batch replaces the proof files of the previous batch. See [RESULTS.md](RESU
 
 Write $S(n)$ for the minimum length of a word on $n$ symbols containing every
 permutation as a contiguous substring. Put
-$$
+
+```math
 B(n)=n!+(n-1)!+(n-2)!+2(n-4)!.
-$$
+```
+
 For every $n\ge 2^{262144}$ I prove
-$$
+
+```math
 |S(n)-B(n)|\ \le\ (n-4)!\,
 \frac{2^{128}(\ln n)^{13}\exp\!\left(\sqrt{9\ln 2\,\ln n}\right)}{\sqrt n}.
-$$
+```
 
 The logarithms are natural. After division by $(n-4)!$ the error allowance is
 $n^{-1/2+o(1)}$. The improvement is on the upper side. I use the existing
 Fritsch–Halfar lower bound for the other side.
 
 I started from [Jay Pantone's proof of bound 66](https://superpermutations.com/b/66).
-It gives an allowance of $n^{-1/3}\exp(\sqrt{192\ln 2\,\ln n})$ for
-$n\ge 2^{50\,466\,870}$. [ExplicitCompare.lean](Sharp/ExplicitCompare.lean)
+It gives an allowance of $`n^{-1/3}\exp(\sqrt{192\ln 2\,\ln n})`$ for
+$`n\ge 2^{50\,466\,870}`$. [ExplicitCompare.lean](Sharp/ExplicitCompare.lean)
 proves that the new allowance is strictly smaller throughout that range.
 It also bounds the new allowance by $n^{-63/128}$ from $2^{262144}$ on,
 and by $n^{-887/1776}$ throughout the range of bound 66.
