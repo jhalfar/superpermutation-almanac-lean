@@ -1,3 +1,4 @@
+-- Adapted from Jakub Halfar's L-0046 for the intermediate range. See NOTICE.
 import Sharp.Explicit
 
 open Finset
@@ -32,7 +33,7 @@ theorem Regime.logarithms (g : Regime d n) :
 
 theorem Regime.logs (g : Regime d n) : 0 ≤ Real.log n ∧
     (bits d:ℝ) ≤ (13/2)*Real.log n ∧ Real.log n≤(bits d:ℝ) := by
-  have dim : 512≤(d:ℝ) := by exact_mod_cast g.dim
+  have dim : 27≤(d:ℝ) := by exact_mod_cast g.dim
   obtain ⟨a,b⟩ := g.logarithms
   have l := mul_le_mul_of_nonneg_left log_two.1 (sq_nonneg (d:ℝ))
   have h := mul_le_mul_of_nonneg_left log_two.2 (sq_nonneg ((d:ℝ)+1))

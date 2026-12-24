@@ -1,8 +1,8 @@
 # Results
 
-This repository holds my Lean batches for the [Superpermutation Almanac](https://superpermutations.com). Each batch is
-one commit that replaces the files of the one before. Every batch listed on the Almanac has a tag with its batch id, so
-`git checkout L-0020` gives the files of that proof. The table shows each result as it stands on the Almanac.
+I keep my Lean submissions to the [Superpermutation Almanac](https://superpermutations.com) here.
+Each submission replaces the previous proof files on `main`. Use the commit link for the exact files
+or check out the tag where one is listed.
 
 | Result | Almanac | Tag | Commit | Check | Build (time / peak memory) |
 |---|---|---|---|---|---|
@@ -20,11 +20,12 @@ one commit that replaces the files of the one before. Every batch listed on the 
 | Error after 2(n-4)!: at most 148 (n-4)! (ln n)^(3/32) n^(-1/32) | [b/49](https://superpermutations.com/b/49) | [`L-0031`](https://github.com/jhalfar/superpermutation-almanac-lean/tree/L-0031) | [`dd5dec1`](https://github.com/jhalfar/superpermutation-almanac-lean/commit/dd5dec1) | kernel, statement reviewed | 648 s / 5.2 GB |
 | Error after 2(n-4)!: at most 183 (n-4)! (ln n)^(3/29) n^(-1/29) | [b/50](https://superpermutations.com/b/50) | [`L-0032`](https://github.com/jhalfar/superpermutation-almanac-lean/tree/L-0032) | [`8ab3685`](https://github.com/jhalfar/superpermutation-almanac-lean/commit/8ab3685) | kernel, statement reviewed | 647 s / 5.5 GB |
 | Error after 2(n-4)!: at most 214 (n-4)! (ln n)^(1/10) n^(-1/20) | [b/51](https://superpermutations.com/b/51) | [`L-0033`](https://github.com/jhalfar/superpermutation-almanac-lean/tree/L-0033) | [`4392df9`](https://github.com/jhalfar/superpermutation-almanac-lean/commit/4392df9) | kernel, statement reviewed | 598 s / 5.8 GB |
+| Error after 2(n-4)! with limiting exponent −1/2 | [b/67](https://superpermutations.com/b/67) | L-0046 (no tag) | [`442a1bd`](https://github.com/jhalfar/superpermutation-almanac-lean/commit/442a1bd43afd0e9f2a9e98c2d9a201686a6d5b58) | kernel, statement reviewed | 550 s / 5.4 GB |
 
 Notes.
 
-- "Superseded" is the Almanac's label: a stronger bound was listed afterwards.
-- Rows without an Almanac link are proofs in this repository that have no Almanac page; the commit holds the files.
+- The Almanac marks a bound as "superseded" when it lists a stronger one.
+- For a proof without an Almanac page, follow the commit link.
 - Commit `e5c5a22` (exponent 1/28) I did not submit. It has no tag.
 - My earlier Lean proofs, the general lower bound and the 1771/3456 upper bound among them, are in
   [jhalfar/superpermutations](https://github.com/jhalfar/superpermutations/tree/cc5c763bd5854317b20dadb138990802656e6f03/proofs/lean).

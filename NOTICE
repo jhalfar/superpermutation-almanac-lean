@@ -1,34 +1,54 @@
-Superpermutation length with an explicit square-root error exponent
+A uniform upper bound for superpermutation length
 Jakub Halfar, 2026
 
-This batch builds on Jay Pantone's Lean proof of bound 66, L-0045.
+This batch combines and modifies parts of two Lean proofs.
+
+L-0047, Jay Pantone, Short superpermutations by reversible sweeps
+https://superpermutations.com/b/68
+https://github.com/jaypantone/superpermutation-lean-proofs
+Commit 1ec49f486dae4f5097cd97a739871c1adaad580b
+
+L-0046, Jakub Halfar, An explicit error bound for superpermutation length
+https://superpermutations.com/b/67
+https://github.com/jhalfar/superpermutation-almanac-lean
+Commit 442a1bd43afd0e9f2a9e98c2d9a201686a6d5b58
+
+L-0046 itself builds on Jay Pantone's L-0045.
 https://superpermutations.com/b/66
 https://github.com/jaypantone/superpermutation-lean-proofs
 Commit 9259a3cb95bd8732dd8de23ada4bd58bdec4a5ba
+See quotient/NOTICE and quotient/SOURCE.tsv for the earlier credits.
 
-SOURCE.tsv lists all Lean modules, the SHA-256 of each file in this
-batch, and its origin. L45/ denotes a path at the commit above.
-The selected files include Sweep/Grid.lean, Round4/Rate.lean and
-Round4/JoinedEndpoint.lean and the Lean 4.35 compatibility module.
+The reversible sweeps, the passage from sweeps to words and much of
+the supporting Lean development come from L-0047. The quotient grid
+and the earlier matching and assembly results used in the intermediate
+range come from L-0046. Changes include the matching rule and its support
+estimate, the header and register layout, the forecasts, the track
+lengths, the explicit estimates and the proof covering all three ranges.
+
+SOURCE.tsv compares each Lean file with the same path in L-0047 and
+L-0046. A batch number alone means an exact match, with L-0047 listed
+first if both match. An adapted file differs at that path. A new path
+has no entry at that path in either list. The last column gives the
+earlier history at the same path in L-0046, where available. In particular,
+196 of the exact matches with L-0046 came through that batch from L-0045.
+Of these, 160 were unchanged and 36 were adapted in L-0046.
+These labels describe file history. A new file can still use earlier
+arguments and code.
+
 The earlier libraries include work by Jay Pantone, Jakub Halfar,
-Zach Hunter, Uku Raudvere and Xiaolong Liu. Their notices, licence
-texts and provenance records are under upstream/. The L45 README
-and changes there describe the original distribution. Paths in
-those documents refer to the original project.
+Zach Hunter, Uku Raudvere and Xiaolong Liu. The notices from L-0047
+are in upstream-NOTICE. I have kept that notice and the accompanying
+-LICENSE files unchanged. The L-0047 snapshot has no separate licence
+file for the reversible sweeps. Its ancestry.json can be read at
+https://github.com/jaypantone/superpermutation-lean-proofs/blob/1ec49f486dae4f5097cd97a739871c1adaad580b/ancestry.json
 
-Sharp/Up/ redirects imports for the modified matching hypothesis.
-Sharp/Spikes.lean replaces a sufficient condition in Quantitative.Spikes
-by its matching consequence. Sharp/Program.lean and Sharp/Block.lean
-specialize Pantone's construction and extension arguments. The
-translation to the Almanac definitions follows the earlier conversion
-between the coverage definitions and between the factorials.
+The earlier notices, licences and provenance records from L-0046 are in
+quotient/. Paths in those documents refer to the original distributions.
+The PreimageChain files remain under Xiaolong Liu's CC BY 4.0 licence.
+See preimage-LICENSE and the files preimage-README.md and
+preimage-CITATION.cff under quotient/upstream/licenses/.
 
-The new proof, statement, verification file and supporting text were
-developed with OpenAI Codex. The original contributions in this batch
-are distributed under the Apache License 2.0 in LICENSE. The included
-sources retain their own terms. In particular the PreimageChain files
-remain under Xiaolong Liu's CC BY 4.0 licence as recorded in
-upstream/NOTICE and upstream/licenses/preimage-LICENSE.
-
-AlmanacDefs.lean, AlmanacStatement.lean and AlmanacChallenge.lean are
-the unchanged Almanac scaffold files from the checked commit.
+My new material is distributed under the Apache License 2.0 in LICENSE.
+Inherited sources retain their respective terms. I developed the argument,
+proof and documentation with OpenAI Codex and used Claude for review.

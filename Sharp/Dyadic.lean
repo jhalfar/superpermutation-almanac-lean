@@ -1,3 +1,4 @@
+-- Adapted from Jakub Halfar's L-0046 for the intermediate range. See NOTICE.
 import Sharp.Dimensions
 
 open Finset
@@ -28,16 +29,16 @@ theorem Window.rate_lower (g : Window d n l) : 1/Real.sqrt n ≤ dyadic d n := b
   have o : 1≤(overhead d:ℝ) := by exact_mod_cast g.rate_pos
   exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-theorem Regime.charge (g : Regime d n) : 96*overhead d ≤ (2^d)^4 := by
+theorem Regime.charge (g : Regime d n) (hd : 352 ≤ d) : 96*overhead d ≤ (2^d)^4 := by
   unfold overhead
-  have b := capacity g.dim
+  have b := capacity hd
   rw [←mul_assoc, ←mul_assoc]
   apply (Nat.mul_le_mul_right _ ((Nat.mul_le_mul_right _ (by norm_num : 96*2^85 ≤ 2^92)).trans b)).trans_eq
   ring
 
-theorem Regime.fraction (g : Regime d n) {t : ℕ} (ht : 4*t ≤ d) :
+theorem Regime.fraction (g : Regime d n) (hd : 352 ≤ d) {t : ℕ} (ht : 4*t ≤ d) :
     (96*overhead d)^t ≤ n := by
-  refine (Nat.pow_le_pow_left g.charge t).trans (le_trans ?_ g.lo)
+  refine (Nat.pow_le_pow_left (g.charge hd) t).trans (le_trans ?_ g.lo)
   rw [←pow_mul]
   exact Nat.pow_le_pow_right (by positivity) ht
 #print axioms TwoErasures.QuotientGrid.Regime.fraction

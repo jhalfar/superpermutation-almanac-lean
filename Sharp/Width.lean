@@ -1,3 +1,4 @@
+-- Adapted from Jakub Halfar's L-0046 for the intermediate range. See NOTICE.
 import Sharp.Granularity
 
 open Finset
@@ -38,15 +39,19 @@ theorem Window.rate (g : Window d n l) : 2^d ≤ overhead d := by
   exact (Nat.le_self_pow (by decide : 3 ≠ 0) _).trans (Nat.le_mul_of_pos_left _ (by positivity))
 
 theorem Window.low_rate (g : Window d n l) : 2*overhead d≤(2*l)^d := by
-  have := g.dim
-  have a : 2*2^85≤2^d := Nat.pow_le_pow_right (by decide : 0<2) (by omega : 86 ≤ d)
-  have b : bits d^13 ≤ 2^d := by have := capacity g.dim; omega
+  have a : 2^92*bits d^13 ≤ (2^d)^9 := capacity_loose g.dim
+  have b : (2^d)^12 ≤ (2*l)^d := by
+    rw [←pow_mul,mul_comm d 12,pow_mul]
+    apply Nat.pow_le_pow_left
+    have bound := (Nat.pow_le_pow_right (by decide : 0<2) (by have := g.dim;omega : 27≤d)).trans g.left.le
+    apply (Nat.pow_le_pow_iff_left (by decide : 2≠0)).mp
+    norm_num
+    omega
   unfold overhead
   rw [←mul_assoc,←mul_assoc]
-  apply (Nat.mul_le_mul_right _ (Nat.mul_le_mul a b)).trans
-  apply le_trans _ g.root
-  rw [←sq,←pow_add]
-  exact Nat.pow_le_pow_right (by positivity) (by decide)
+  refine le_trans ?_ b
+  rw [show (12:ℕ)=9+3 by decide,pow_add]
+  exact Nat.mul_le_mul_right _ ((Nat.mul_le_mul_right _ (by norm_num : 2*2^85≤2^92)).trans a)
 
 theorem width_small {q : ℕ} (a : 1 ≤ k) (b : 1 ≤ q) : (k+1)*(q+1)+3 ≤ 8*(k*q) := by
   nlinarith

@@ -1,3 +1,4 @@
+-- Adapted from Jakub Halfar's L-0046 for the intermediate range. See NOTICE.
 import Sharp.Window
 
 open Finset
@@ -37,33 +38,49 @@ theorem Window.margins (g : Window d n l) (top : n≤2*M) :
     (radix_charge (kn.trans g.estimate) g.frame)
 #print axioms TwoErasures.QuotientGrid.Window.margins
 
-def bucket (d l : ℕ) := 2^9*bits d*(2*l)^2
+-- A wider grid is needed only for a window near the bottom of the band.
+def bucket (d l : ℕ) :=
+  (if 2^d < 4*(2*l)^2 then 2^9 else 2^10)*bits d*(2*l)^2
 
-theorem Window.granularity (g : Window d n l) : 4*2^d*(64*bits d) ≤ bucket d l := by
+theorem Window.granularity (g : Window d n l) : 2*2^d*(64*bits d) < bucket d l := by
   unfold bucket
-  exact (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 4 g.left)).trans_eq (by ring)
+  have pos : 0 < bits d := by unfold bits; positivity
+  split
+  · rename_i h
+    linarith only [Nat.mul_lt_mul_of_pos_right h pos]
+  linarith only [Nat.mul_lt_mul_of_pos_right g.left pos]
 
 theorem Window.bucket_cap (g : Window d n l) : bucket d l ≤ 2^12*bits d*2^d := by
   unfold bucket
-  exact (Nat.mul_le_mul_left _ g.right).trans_eq (by ring)
+  split
+  · exact (Nat.mul_le_mul_left _ g.right).trans_eq (by ring)
+  rename_i h
+  have v : (2*l)^2 ≤ 4*2^d := by omega
+  exact (Nat.mul_le_mul_left _ v).trans_eq (by ring)
 
 theorem Window.precision (g : Window d n l) :
     2*(2*d+1) ∣ bucket d l ∧ 4*l ∣ bucket d l ∧ 8*d*(2*l)^2 < bucket d l := by
   unfold bucket bits
-  refine ⟨⟨2^8*(2*d+1)*(2*l)^2,by ring⟩,⟨2^9*(2*d+1)^2*l,by ring⟩,?_⟩
-  have := g.dim
-  have := g.side
-  have vl : 0<l := by omega
-  exact Nat.mul_lt_mul_of_pos_right (by nlinarith) (by positivity)
+  split
+  · refine ⟨⟨2^8*(2*d+1)*(2*l)^2,by ring⟩,⟨2^9*(2*d+1)^2*l,by ring⟩,?_⟩
+    have := g.dim
+    have := g.side
+    have vl : 0<l := by omega
+    exact Nat.mul_lt_mul_of_pos_right (by nlinarith) (by positivity)
+  · refine ⟨⟨2^9*(2*d+1)*(2*l)^2,by ring⟩,⟨2^10*(2*d+1)^2*l,by ring⟩,?_⟩
+    have := g.dim
+    have := g.side
+    have vl : 0<l := by omega
+    exact Nat.mul_lt_mul_of_pos_right (by nlinarith) (by positivity)
 
 theorem coverage {L : ℕ} (price : k*R ≤ M*(64*w)) (mn : M ≤ n) (up : n≤2*G^2)
-    (tie : k*V=2*G) (a : 4*V*(64*w) ≤ L) (p : 0 < G) (q : 0 < w) (v : 0 < V) : 2*R < L*G := by
+    (tie : k*V=2*G) (a : 2*V*(64*w) < L) (p : 0 < G) (_q : 0 < w) (_v : 0 < V) : 2*R < L*G := by
   apply Nat.lt_of_mul_lt_mul_left (a:=G)
   calc
     G*(2*R) = V*(k*R) := by rw [←mul_assoc, mul_comm G,←tie];ring
     _ ≤ V*((2*G^2)*(64*w)) := Nat.mul_le_mul_left _ (price.trans (Nat.mul_le_mul_right _ (mn.trans up)))
-    _ < G*((4*V*(64*w))*G) := by nlinarith [show 0 < V*w*G^2 by positivity]
-    _ ≤ G*(L*G) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ a)
+    _ = G*((2*V*(64*w))*G) := by ring
+    _ < G*(L*G) := Nat.mul_lt_mul_of_pos_left (Nat.mul_lt_mul_of_pos_right a p) p
 
 theorem Window.tour_size (g : Window d n l) (mn : M ≤ n)
     (m : Margin M (2*l^d) R (64*bits d) (bits d)) : 2*R < bucket d l*(2*l)^d := by

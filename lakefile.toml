@@ -1,6 +1,6 @@
-name = "superpermutation_square"
+name = "superpermutation_triad"
 version = "0.1.0"
-defaultTargets = ["AlmanacSolution"]
+defaultTargets = ["Triad", "AlmanacSolution"]
 
 [[require]]
 name = "mathlib"
@@ -8,25 +8,27 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
-name = "AlmanacDefs"
-
-[[lean_lib]]
-name = "AlmanacStatement"
+name = "Triad"
+roots = ["Triad.BarrierAudit"]
+globs = ["Triad.+"]
 
 [[lean_lib]]
 name = "AlmanacChallenge"
 
 [[lean_lib]]
+name = "AlmanacDefs"
+
+[[lean_lib]]
 name = "AlmanacSolution"
 
 [[lean_lib]]
-name = "Proofs"
+name = "AlmanacStatement"
+
+[[lean_lib]]
+name = "Inherited"
 roots = []
 globs = [
   "Challenge",
-  "ConstAsym.Bridge",
-  "ConstAsym.Main",
-  "ConstAsym.Remainder8",
   "Hunter.Appendix",
   "Hunter.Bounds",
   "Hunter.Defs",
@@ -111,7 +113,6 @@ globs = [
   "LowerBounds.TheoremB",
   "LowerBounds.TheoremBCore",
   "LowerBounds.TheoremBWords",
-  "PositiveParking",
   "PreimageChain.ActualChainCapacity",
   "PreimageChain.ActualComponentCapacity",
   "PreimageChain.ActualGapProfile",
@@ -187,6 +188,55 @@ globs = [
   "PreimageChain.TerminalPortal",
   "PreimageChain.WeightTwo",
   "PreimageChain.ZeroCostRoutes",
+  "Superperm.Bridge",
+  "Superperm.BridgeCore",
+  "SuperpermutationUpperBound.Certificates.SmallSeed",
+  "SuperpermutationUpperBound.Completion.Counts",
+  "SuperpermutationUpperBound.Completion.Coverage",
+  "SuperpermutationUpperBound.Completion.Local",
+  "SuperpermutationUpperBound.Completion.PartitionCoverage",
+  "SuperpermutationUpperBound.Completion.Paths",
+  "SuperpermutationUpperBound.Completion.Projection",
+  "SuperpermutationUpperBound.CyclicBlocks",
+  "SuperpermutationUpperBound.Foundation.Overlap",
+  "SuperpermutationUpperBound.Foundation.Relabeling",
+  "SuperpermutationUpperBound.Foundation.Rotation",
+  "SuperpermutationUpperBound.Foundation.SupportedWords",
+  "SuperpermutationUpperBound.Foundation.Words",
+  "SuperpermutationUpperBound.Packing",
+  "SuperpermutationUpperBound.Partition.AllSizes",
+  "SuperpermutationUpperBound.Partition.Basic",
+  "SuperpermutationUpperBound.Partition.FullCharts",
+  "SuperpermutationUpperBound.Partition.Iterated",
+  "SuperpermutationUpperBound.Partition.OriginalSeven",
+  "SuperpermutationUpperBound.Partition.SeedBase",
+  "SuperpermutationUpperBound.RowSpelling",
+  "SuperpermutationUpperBound.Rows",
+  "SuperpermutationUpperBound.TrailSpelling",
+  "SuperpermutationUpperBound.Transport.Blocks",
+  "SuperpermutationUpperBound.Transport.Closed",
+  "SuperpermutationUpperBound.Transport.Counts",
+  "SuperpermutationUpperBound.Transport.FiniteOrbits",
+  "SuperpermutationUpperBound.Transport.FullLap",
+  "SuperpermutationUpperBound.Transport.IndexedPaths",
+  "SuperpermutationUpperBound.Transport.Local",
+  "SuperpermutationUpperBound.Transport.Monodromy",
+  "SuperpermutationUpperBound.Transport.OrbitAssembly",
+  "SuperpermutationUpperBound.Transport.OrbitCounts",
+  "SuperpermutationUpperBound.Transport.Paths",
+  "SuperpermutationUpperBound.Transport.Ports",
+  "SuperpermutationUpperBound.Transport.Successor",
+  "SuperpermutationUpperBound.Transport.Winding",
+]
+
+[[lean_lib]]
+name = "JointModules"
+roots = []
+globs = [
+  "ConstAsym.Bridge",
+  "ConstAsym.Main",
+  "ConstAsym.Remainder8",
+  "PositiveParking",
   "Quantitative.ActualMonodromy",
   "Quantitative.BackgroundPosition",
   "Quantitative.CanonicalSourceFamily",
@@ -266,7 +316,7 @@ globs = [
   "Sharp.Dyadic",
   "Sharp.Explicit",
   "Sharp.ExplicitCompare",
-  "Sharp.ExplicitSubmission",
+  "Sharp.Slim",
   "Sharp.Family",
   "Sharp.Few",
   "Sharp.Finite",
@@ -341,8 +391,6 @@ globs = [
   "Sharp.Wide",
   "Sharp.Width",
   "Sharp.Window",
-  "Superperm.Bridge",
-  "Superperm.BridgeCore",
   "SuperpermutationUpperBound.Assembly.BalancedChoices",
   "SuperpermutationUpperBound.Assembly.BalancedCircleWords",
   "SuperpermutationUpperBound.Assembly.BalancedGraph",
@@ -390,7 +438,6 @@ globs = [
   "SuperpermutationUpperBound.Bounds.Definitions",
   "SuperpermutationUpperBound.Certificates.CirclePointers",
   "SuperpermutationUpperBound.Certificates.NatSeeds",
-  "SuperpermutationUpperBound.Certificates.SmallSeed",
   "SuperpermutationUpperBound.CircleTransport.Circles",
   "SuperpermutationUpperBound.CircleTransport.PairPaths",
   "SuperpermutationUpperBound.CircleTransport.TrackCounts",
@@ -398,45 +445,9 @@ globs = [
   "SuperpermutationUpperBound.CircleTransport.Transport",
   "SuperpermutationUpperBound.CircleTransport.TwoInsertion",
   "SuperpermutationUpperBound.Completion.Alphabet",
-  "SuperpermutationUpperBound.Completion.Counts",
-  "SuperpermutationUpperBound.Completion.Coverage",
-  "SuperpermutationUpperBound.Completion.Local",
-  "SuperpermutationUpperBound.Completion.PartitionCoverage",
-  "SuperpermutationUpperBound.Completion.Paths",
-  "SuperpermutationUpperBound.Completion.Projection",
-  "SuperpermutationUpperBound.CyclicBlocks",
-  "SuperpermutationUpperBound.Foundation.Overlap",
-  "SuperpermutationUpperBound.Foundation.Relabeling",
-  "SuperpermutationUpperBound.Foundation.Rotation",
   "SuperpermutationUpperBound.Foundation.RowRelabeling",
-  "SuperpermutationUpperBound.Foundation.SupportedWords",
   "SuperpermutationUpperBound.Foundation.WordSupport",
-  "SuperpermutationUpperBound.Foundation.Words",
-  "SuperpermutationUpperBound.Packing",
-  "SuperpermutationUpperBound.Partition.AllSizes",
-  "SuperpermutationUpperBound.Partition.Basic",
   "SuperpermutationUpperBound.Partition.ClosedFamily",
-  "SuperpermutationUpperBound.Partition.FullCharts",
-  "SuperpermutationUpperBound.Partition.Iterated",
-  "SuperpermutationUpperBound.Partition.OriginalSeven",
-  "SuperpermutationUpperBound.Partition.SeedBase",
-  "SuperpermutationUpperBound.RowSpelling",
-  "SuperpermutationUpperBound.Rows",
-  "SuperpermutationUpperBound.TrailSpelling",
-  "SuperpermutationUpperBound.Transport.Blocks",
-  "SuperpermutationUpperBound.Transport.Closed",
-  "SuperpermutationUpperBound.Transport.Counts",
-  "SuperpermutationUpperBound.Transport.FiniteOrbits",
-  "SuperpermutationUpperBound.Transport.FullLap",
-  "SuperpermutationUpperBound.Transport.IndexedPaths",
-  "SuperpermutationUpperBound.Transport.Local",
-  "SuperpermutationUpperBound.Transport.Monodromy",
-  "SuperpermutationUpperBound.Transport.OrbitAssembly",
-  "SuperpermutationUpperBound.Transport.OrbitCounts",
-  "SuperpermutationUpperBound.Transport.Paths",
-  "SuperpermutationUpperBound.Transport.Ports",
-  "SuperpermutationUpperBound.Transport.Successor",
-  "SuperpermutationUpperBound.Transport.Winding",
   "SuperpermutationUpperBound43586371.AllSizes",
   "SuperpermutationUpperBound43586371.AllSizesG",
   "SuperpermutationUpperBound43586371.BlockG",
@@ -471,5 +482,19 @@ globs = [
   "SuperpermutationUpperBound43586371.Uniform.WalkLoops",
   "SuperpermutationUpperBound43586371.WordOfLevel",
   "Sweep.Grid",
-  "Verification",
 ]
+
+[[lean_lib]]
+name = "Cluster"
+roots = []
+globs = ["Cluster.+"]
+
+[[lean_lib]]
+name = "Interlace"
+roots = []
+globs = ["Interlace.+"]
+
+[[lean_lib]]
+name = "Mosaic"
+roots = []
+globs = ["Mosaic.+"]

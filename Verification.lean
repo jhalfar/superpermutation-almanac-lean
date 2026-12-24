@@ -1,26 +1,64 @@
 import AlmanacSolution
+import Triad.LogMatch
 
-#check AlmanacSubmission.explicit_half_with_remainder
-#print axioms AlmanacSubmission.explicit_half_with_remainder
-#print axioms TwoErasures.QuotientGrid.smooth_length
-#print axioms TwoErasures.QuotientGrid.smooth_simple
-#print axioms TwoErasures.QuotientGrid.gain_66
-#print axioms TwoErasures.QuotientGrid.at_66
-#print axioms TwoErasures.QuotientGrid.Regime.smooth_bound
-#print axioms TwoErasures.QuotientGrid.dyadic_length
-#print axioms TwoErasures.QuotientGrid.Window.supply
-#print axioms TwoErasures.QuotientGrid.coloring
-#print axioms TwoErasures.QuotientGrid.decode
-#print axioms TwoErasures.QuotientGrid.decode_energy
-#print axioms TwoErasures.Census.Margin.abundant
-#print axioms TwoErasures.assemble_upper
-#print axioms TwoErasures.Family.block
-#print axioms TwoErasures.real_collision
-#print axioms TwoErasures.separate
-#print axioms TwoErasures.Deletion.locate
-#print TwoErasures.referenceLength
-#print TwoErasures.Upper
-#print TwoErasures.QuotientGrid.error
-#print TwoErasures.QuotientGrid.factor
-#print TwoErasures.QuotientGrid.channels
-#print TwoErasures.QuotientGrid.overhead
+#print axioms Barrier.Effective.quantitative
+#print axioms Barrier.explicit_sandwich
+#print axioms AlmanacSubmission.inverse_linear_upper
+#print axioms OrderedTurn.optimal
+#print axioms Triad.missed_upper
+#print axioms Triad.missed_lower
+#print axioms Triad.harmonic_bounds
+#print axioms OrderedTurn.best
+#print axioms OrderedTurn.dominates
+#print axioms OrderedTurn.barrier
+#print axioms OrderedTurn.limit_rule
+#print axioms Barrier.Bridge.scheduled
+#print axioms Barrier.Bridge.bridge_start
+#print axioms Barrier.Bridge.cash_of_root
+#print axioms Barrier.Bridge.either_track
+#print axioms Triad.Cylinder.accurate
+#print axioms Barrier.Lift.Plot.Change.ledger
+#print axioms Barrier.Effective.finite_accuracy
+#print axioms Barrier.Bridge.single_exponential
+#print axioms Barrier.Marker.header
+#print axioms Barrier.Marker.unit_tail
+#print axioms TwoErasures.QuotientGrid.Flat.reducedUpper
+#print axioms Barrier.Lift.Wiring.reindex_twice
+#print axioms Barrier.Lift.Wiring.moved_cell
+#print axioms Barrier.Lift.Wiring.stages_mem
+#print axioms Barrier.Lift.Wiring.sparse_loss
+#print axioms Barrier.Lift.Wiring.temp_size
+#print axioms Barrier.Lift.Growth.Calibrate.small_charge
+#print axioms Barrier.Lift.Growth.minimum_width
+#print axioms TwoErasures.QuotientGrid.Window.granularity
+#print axioms Barrier.Lift.Wiring.early_sign
+#print axioms Barrier.Lift.Growth.digits_early
+#print axioms Barrier.Lift.Growth.slack_step
+#print axioms Barrier.Sampling.digits_nine
+#print axioms Barrier.Sampling.IID.nine
+#print axioms Barrier.Lift.Growth.Calibrate.last
+#print axioms Triad.Cylinder.Banks.pick_le
+#print axioms Barrier.Sampling.IID.prefix_cost
+#print axioms Barrier.Lift.Growth.paired_budget
+#print axioms TwoErasures.QuotientGrid.bits_larger
+#print axioms Barrier.Marker.stripes
+#print axioms Barrier.Marker.compact_pair
+#print axioms Barrier.Lift.Wiring.grid_size
+#print axioms Barrier.Bridge.large_clock_bound
+#print axioms Barrier.Lift.Growth.extras_paid
+#print axioms Barrier.Lift.Growth.charge_sharp
+#print axioms Barrier.Lift.Growth.spent_le
+#print axioms Barrier.Effective.Rate.difference
+#print axioms Barrier.Effective.Rate.batch_bound
+#print axioms Barrier.Effective.plateau_price
+#print axioms Barrier.Lift.Growth.Reach.ceiling
+#print axioms Barrier.Lift.Growth.counter
+#print axioms Barrier.Lift.Wiring.short_weave
+#print axioms Barrier.Lift.Growth.overlay_room
+#print axioms Barrier.Lift.Growth.dimensions
+#print axioms Barrier.Lift.Growth.allowance_eq
+#print axioms Barrier.Lift.Growth.tests_fits
+#print axioms Barrier.Lift.Growth.Calibrate.last_small
+#print axioms Barrier.Lift.Growth.Calibrate.estimate
+#print axioms Barrier.Lift.Growth.population_root
+#print axioms Barrier.Effective.tight_windows

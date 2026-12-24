@@ -1,3 +1,4 @@
+-- Adapted from Jakub Halfar's L-0046 for the intermediate range. See NOTICE.
 import Sharp.Resolution
 
 open Finset
@@ -5,7 +6,7 @@ namespace TwoErasures
 
 namespace QuotientGrid
 
-variable {d s l h m L p D : ℕ}
+variable {d s l h m L E p D : ℕ}
 
 open Sweep.Grid
 
@@ -76,13 +77,14 @@ theorem tour_recover (p : 0 < l) (cap : D < L*(2*l)^d) (z y : ℤ)
 #print axioms TwoErasures.QuotientGrid.tour_recover
 
 def build (p : 0 < l) (c : s ≤ l^d) (cap : D < L*(2*l)^d) (h1 : pilotSize d ∣ L)
-    (h2 : 4*l ∣ L) (h3 : 8*d*(2*l)^2 < L) : Scheme s d l L D where
+    (h2 : 4*l ∣ L) (h3 : 2*d*l^2 < E) (q : E ∣ L) : Scheme s d l L E D where
   P i := point l d (place i)
   t := tag
   N := tour l d L
   pos := p
   pilot := h1
   address := h2
+  quot := q
   lift := h3
   index i := bounds p _
   bit i := by unfold tag; split <;> omega
@@ -95,9 +97,9 @@ def build (p : 0 < l) (c : s ≤ l^d) (cap : D < L*(2*l)^d) (h1 : pilotSize d �
 def channels (d l L : ℕ) := L^2*pilotSize d^2*(4*l)^d
 instance pilotSize_ne (d) : NeZero (pilotSize d) := ⟨by unfold pilotSize; omega⟩
 
-theorem shade_count (d l L : ℕ) [NeZero l] [NeZero L] :
-    Fintype.card (Shade d l L) = channels d l L := by
-  simp [Shade,channels,Fintype.card_prod,ZMod.card]
+theorem shade_count (d l L E : ℕ) [NeZero l] [NeZero L] [NeZero E] :
+    Fintype.card (Shade d l L E) = (L*E)*pilotSize d^2*(4*l)^d := by
+  simp [Shade,Fintype.card_prod,ZMod.card]
   ring
 #print axioms TwoErasures.QuotientGrid.build
 #print axioms TwoErasures.QuotientGrid.shade_count

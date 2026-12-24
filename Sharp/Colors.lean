@@ -1,3 +1,4 @@
+-- Adapted from Jakub Halfar's L-0046 for the intermediate range. See NOTICE.
 import Sharp.Tour
 
 open Finset
@@ -5,11 +6,11 @@ namespace TwoErasures
 
 namespace QuotientGrid
 
-variable {d s l h m L p D : ℕ}
+variable {d s l h m L E p D : ℕ}
 
-def tint (K : Scheme s d l L D) (g : Vec (2*s)) := K.color (g ∘ left) (g ∘ right)
+def tint (K : Scheme s d l L E D) (g : Vec (2*s)) := K.color (g ∘ left) (g ∘ right)
 
-theorem twin (K : Scheme s d l L D)
+theorem twin (K : Scheme s d l L E D)
     {g z : Vec (2*s)} (vg : Valid D g) (vz : Valid D z)
     (e : tint K g=tint K z)
     {x y a b : Fin s} {u : ℤ} (ab : Next a b)
@@ -22,7 +23,7 @@ theorem twin (K : Scheme s d l L D)
   · exact congrFun f j
   · exact congrFun w.symm j
 
-variable (K : Scheme s d l L D)
+variable (K : Scheme s d l L E D)
   {g z : Vec (2*s)} (vg : Valid D g) (vz : Valid D z)
   (eq : tint K g=tint K z)
 include vg vz eq in
@@ -76,16 +77,28 @@ theorem recover_single {x y : Fin (2*s)} (diff : Exchange g z x y) : g=z := by
     omega
   · exact recover_odd K vg vz eq diff
 
+theorem narrow_coloring (p : 0 < l) (c : s ≤ l^d) (cap : D < L*(2*l)^d) (h1 : pilotSize d ∣ L)
+    (h2 : 4*l ∣ L) (h3 : 2*d*l^2 < E) (q : E ∣ L) :
+    ∃ (C : Type) (_ : Fintype C) (f : Vec (2*s) → C),
+      Fintype.card C ≤ L*E*pilotSize d^2*(4*l)^d ∧ Detected s D f := by
+  let _ : NeZero l := ⟨p.ne'⟩
+  let _ : NeZero L := ⟨by intro h; rw [h,zero_mul] at cap; omega⟩
+  let _ : NeZero E := ⟨by omega⟩
+  let K := build p c cap h1 h2 h3 q
+  refine ⟨Shade d l L E,inferInstance,tint K,(shade_count _ _ _ _).le,?_⟩
+  intro g z vg vz eq
+  exact ⟨fun _ _ => recover_single K vg vz eq, fun _ _ _ _ _ => recover_mix K vg vz eq⟩
+
 theorem coloring (p : 0 < l) (c : s ≤ l^d) (cap : D < L*(2*l)^d) (h1 : pilotSize d ∣ L)
     (h2 : 4*l ∣ L) (h3 : 8*d*(2*l)^2 < L) :
     ∃ (C : Type) (_ : Fintype C) (f : Vec (2*s) → C),
       Fintype.card C ≤ channels d l L ∧ Detected s D f := by
-  let _ : NeZero l := ⟨p.ne'⟩
-  let _ : NeZero L := ⟨by omega⟩
-  let K := build p c cap h1 h2 h3
-  refine ⟨Shade d l L,inferInstance,tint K,(shade_count _ _ _).le,?_⟩
-  intro g z vg vz eq
-  exact ⟨fun _ _ => recover_single K vg vz eq, fun _ _ _ _ _ => recover_mix K vg vz eq⟩
+  have room : 2*d*l^2 < L := by nlinarith
+  unfold channels
+  rw [pow_two L]
+  exact narrow_coloring p c cap h1 h2 room (dvd_refl _)
+
+#print axioms TwoErasures.QuotientGrid.narrow_coloring
 #print axioms TwoErasures.QuotientGrid.coloring
 end QuotientGrid
 end TwoErasures
