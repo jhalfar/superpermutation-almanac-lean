@@ -1,54 +1,52 @@
-A uniform upper bound for superpermutation length
-Jakub Halfar, 2026
+Superpermutation bounds in Lean: a lower bound for 7 symbols, checked by the kernel (a Superpermutation Almanac batch)
 
-This batch combines and modifies parts of two Lean proofs.
+This project contains Lean sources from four repositories and new files.
 
-L-0047, Jay Pantone, Short superpermutations by reversible sweeps
-https://superpermutations.com/b/68
-https://github.com/jaypantone/superpermutation-lean-proofs
-Commit 1ec49f486dae4f5097cd97a739871c1adaad580b
+LICENSE is the Apache License 2.0. It applies to the files of Jakub Halfar: the new files listed at the end, and LowerBounds/ and
+Superperm/. The files of the other authors keep the terms given below: Hunter/ and Challenge.lean the Apache License 2.0 of their
+authors, PreimageChain/ the Creative Commons Attribution 4.0 International licence of Xiaolong Liu.
 
-L-0046, Jakub Halfar, An explicit error bound for superpermutation length
-https://superpermutations.com/b/67
-https://github.com/jhalfar/superpermutation-almanac-lean
-Commit 442a1bd43afd0e9f2a9e98c2d9a201686a6d5b58
+Jakub Halfar, superpermutations
+https://github.com/jhalfar/superpermutations, commit 64ab6a783731744882bc1886124faaf370fa9223
+Apache License 2.0, reproduced in licenses/jhalfar-superpermutations-LICENSE.
+Included: the modules of LowerBounds/ (from the directories proofs/lean/lower, proofs/lean/n7,
+proofs/lean/n7_5900 and proofs/lean/n7_5901) and of Superperm/ (from proofs/lean/words).
+Changed: LowerBounds/SSearch.lean (a local macro written as a local notation with the same expansion).
 
-L-0046 itself builds on Jay Pantone's L-0045.
-https://superpermutations.com/b/66
-https://github.com/jaypantone/superpermutation-lean-proofs
-Commit 9259a3cb95bd8732dd8de23ada4bd58bdec4a5ba
-See quotient/NOTICE and quotient/SOURCE.tsv for the earlier credits.
+Zach Hunter and Uku Raudvere, superpermutations-hunter
+https://github.com/urdvr/superpermutations-hunter, commit d45222190031d162feb1f6f3cf5fe2d11fab726d
+Apache License 2.0, reproduced in licenses/hunter-superpermutations-hunter-LICENSE.
+Included: the 75 modules of Hunter/ that the proof imports.
+Hunter/ProofsGreedy.lean and Hunter/ProofsGreedy2.lean were changed for Lean 4.35.0 and the Mathlib commit
+56a005855ea17e0b0958f73ec801ae140b0a1679 (proof steps only); each says at its top what was changed.
 
-The reversible sweeps, the passage from sweeps to words and much of
-the supporting Lean development come from L-0047. The quotient grid
-and the earlier matching and assembly results used in the intermediate
-range come from L-0046. Changes include the matching rule and its support
-estimate, the header and register layout, the forecasts, the track
-lengths, the explicit estimates and the proof covering all three ranges.
+Xiaolong Liu, superpermutations-preimage-chain-lower-bounds
+https://github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds, commit
+8474c74a15fa59b8ce55bcf6bceaaa23b9a3dca8
+Copyright (c) 2026 Xiaolong Liu.
+Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/,
+reproduced in licenses/liu-superpermutations-preimage-chain-lower-bounds-LICENSE. These files keep that licence;
+they are not relicensed.
+Included: the 75 modules of PreimageChain/ that the proof imports.
+PreimageChain/ChainGraph.lean, PreimageChain/ComponentGeometry.lean and PreimageChain/PortalCoordinates.lean
+were changed for Lean 4.35.0 and the same Mathlib commit (proof steps and one explicit Fintype instance in
+place of a derived one; no statement changed); each says at its top what was changed.
 
-SOURCE.tsv compares each Lean file with the same path in L-0047 and
-L-0046. A batch number alone means an exact match, with L-0047 listed
-first if both match. An adapted file differs at that path. A new path
-has no entry at that path in either list. The last column gives the
-earlier history at the same path in L-0046, where available. In particular,
-196 of the exact matches with L-0046 came through that batch from L-0045.
-Of these, 160 were unchanged and 36 were adapted in L-0046.
-These labels describe file history. A new file can still use earlier
-arguments and code.
+The five port fixes follow the compatibility changes that Jay Pantone recorded for the same files in his
+release "A polynomial error estimate for superpermutation length" (verification/compatibility.patch, Apache
+License 2.0).
 
-The earlier libraries include work by Jay Pantone, Jakub Halfar,
-Zach Hunter, Uku Raudvere and Xiaolong Liu. The notices from L-0047
-are in upstream-NOTICE. I have kept that notice and the accompanying
--LICENSE files unchanged. The L-0047 snapshot has no separate licence
-file for the reversible sweeps. Its ancestry.json can be read at
-https://github.com/jaypantone/superpermutation-lean-proofs/blob/1ec49f486dae4f5097cd97a739871c1adaad580b/ancestry.json
+Jay Pantone, superperm-upper-43-80
+https://github.com/jaypantone/superperm-upper-43-80, commit c8fb7ffdd69be1375580710ae11b47a295b1f0f6
+Apache License 2.0, reproduced in licenses/pantone-superperm-upper-43-80-LICENSE.
+Included: Challenge.lean, unchanged.
 
-The earlier notices, licences and provenance records from L-0046 are in
-quotient/. Paths in those documents refer to the original distributions.
-The PreimageChain files remain under Xiaolong Liu's CC BY 4.0 licence.
-See preimage-LICENSE and the files preimage-README.md and
-preimage-CITATION.cff under quotient/upstream/licenses/.
+SOURCES.tsv lists every included file with its origin, its path in the original repository and the SHA-256 of
+the original it was copied from.
 
-My new material is distributed under the Apache License 2.0 in LICENSE.
-Inherited sources retain their respective terms. I developed the argument,
-proof and documentation with OpenAI Codex and used Claude for review.
+New files by Jakub Halfar, under the Apache License 2.0 (LICENSE): every file of Cert/ (the kernel
+engines, their proofs, the tables and their checks, and the evaluated lemmas of F4, F5 and FF0 to FF4), of Auto/
+(the searches as constants and their proof; Auto/Sound.lean and Auto/Ring.lean follow Cert/KComplete.lean and
+Cert/PStmtC.lean) and of Search/ (the generated files of F0 to F3 and FR), checks/check_precompiled.py,
+AlmanacSolution.lean, LowerLinks.lean, the project files at the root, README.md and this NOTICE. AlmanacDefs.lean,
+AlmanacStatement.lean and AlmanacChallenge.lean are the Almanac's files (superpermutations.com), unchanged.

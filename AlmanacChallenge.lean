@@ -1,4 +1,4 @@
 import AlmanacStatement
 
-/- Placeholder for the judge's challenge file. -/
-theorem almanac_claim : Almanac.Claim := True.intro
+/-- The Challenge: the theorem the Solution must prove, with the statement held fixed. -/
+theorem almanac_claim : Almanac.Claim := by sorry

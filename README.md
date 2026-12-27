@@ -1,155 +1,140 @@
-# A uniform upper bound for superpermutation length
+# A lower bound for superpermutations on 7 symbols, checked by the Lean kernel
 
-Write $S(n)$ for the shortest length of a word on $n$ symbols containing every
-permutation as a contiguous substring. For every $n\ge 5$ I prove
+[`AlmanacSolution.lean`](AlmanacSolution.lean) states one result:
 
-```math
-S(n)\ \le\ n!+(n-1)!+(n-2)!+2(n-4)!+3^{739}(n-5)!.
+| statement | meaning |
+|---|---|
+| `Almanac.LowerBoundAt 7 5899` | every superpermutation on 7 symbols has length at least 5,899 |
+
+No module uses `native_decide`: the kernel evaluates every finite search. The last command under [Build](#build) prints the
+axioms of `AlmanacSubmission.lower_seven`. They have to be `propext`, `Classical.choice` and `Quot.sound`, and nothing else.
+
+The mathematics is that of my earlier proof of the same bound in
+[jhalfar/superpermutations](https://github.com/jhalfar/superpermutations): the model of standard configurations, the
+accounting at cost 134, and twelve finite searches (F0 to F5 for sequences of rows with 0 to 5 links of weight 4, FR for
+rings, FF0 to FF4 for profiles). My first kernel version is the ninth batch in
+[superpermutation-almanac-lean](https://github.com/jhalfar/superpermutation-almanac-lean) (commit `0734844`). Nearly all of its
+kernel time goes to F0, F1, F2, F3 and FR. In this version these five searches are written in another way, and the whole build took 111
+CPU-hours (see [Cost](#cost)). The other seven searches are unchanged.
+
+## Terms
+
+| term | meaning | defined in |
+|---|---|---|
+| block | the 7 rotations of a permutation of the 7 symbols; there are 720 blocks | |
+| link of weight `w` | the step from the last word of one block to the first word of the next, which overlap in `7 - w` symbols | `PSeq.lean` |
+| row, hole | a row is 1 to 6 blocks joined by links of weight 2; each block missing to 6 is a hole | `TRow` in `PSound.lean`, `holesT` in `PLevels.lean` |
+| sequence | rows joined by links of weight 3 or 4, with no block used twice | `IsSeq` in `PSeq.lean` |
+| standard configuration | the form into which the proof brings a superpermutation: a kernel and the components that hang on it, all of them made of rows | `NConfig` in `NConfig.lean` |
+| accounting at cost 134 | the counting argument that no such configuration costs 134 or less, from the results of the twelve searches | `no_config_134` in `PTheorem.lean` |
+| cap | an upper limit for the number of rows of a sequence with a given number of holes; F0 to F5 prove the caps | `SeqCapLt` in `PLevels.lean`, numbers in `PTables.lean` |
+| ring | a sequence whose end is joined to its start by a link of weight 3; FR proves its caps | `Closes` in `PSeq.lean`, `RingCapT` in `PLevels.lean` |
+| profile | a list of chains (sequences without links of weight 4), each with at least so many rows and at most so many holes; FF0 to FF4 prove that five profiles do not exist | `NoProfile` in `PModel.lean` |
+| potential | a linear function of the numbers of rows, holes and links; a search keeps its least and its largest value so far, and leaves out a sequence when it is enough to search its reversal | `potN`, `potS` in `KSearch.lean`, proof in `KPot.lean` |
+| mask | six bits: which lengths of the next row are worth a visit | `KSearch.lean` |
+
+The files in the last column are in `LowerBounds/`.
+
+## The idea
+
+A search goes along a sequence of rows. At every step it knows the last word, the blocks used so far (the marks,
+a number `B` with 720 bits) and a label: the number of links of weight 4, the number of rows, the number of
+holes, and the two potentials. In the first version the kernel did arithmetic on the label at every step and read the
+rows that can follow a word (its word record) from a tree.
+
+* **Every label is a constant.** The rule of a search looks only at the label, never at the marks. So I compute the graph of
+  labels in advance. Each label becomes a definition that calls the definitions of its at most twelve successors. The kernel
+  only unfolds definitions, and never compares or subtracts at a label.
+* **Every table entry already contains its successors.** For a word, the entry lists the rows that can follow, with the
+  marks and the last words written out as numbers. A row with a used block is skipped by one test of `B`.
+* **Labels with the same definition share it.** F0 has 151,691 labels but 18,592 definitions, because the potentials are
+  rounded to multiples of 10. Rounding makes the search a little longer and never loses a sequence: the rule allows more when
+  the potentials are rounded outwards (`CutMono` in `Auto/Sound.lean`, proved by `cutR_mono` in `Auto/Rule.lean`).
+
+The definition of a label is a function `Nat → Nat → Bool` of the last word and the marks. The Lean files call it a *state*. It
+answers `true` if the search below it ends without a sequence that breaks the cap.
+
+## Map of the modules
+
+| directory | content |
+|---|---|
+| `Auto/` | the method: `Core` (the definitions that the kernel evaluates), `Sound` (one step is sound, and the whole search gives `KStmt16`, the statement of the written proof about F0 to F5, in `LowerBounds/K16Sound.lean`), `Step` (links of weight 4), `Rule` (from the search to the cap `PS.SeqCapLt`), `Ring` and `RingRule` (the same for the rings of FR), `Tab` (the command that writes a table and proves what it lists), `Mac` and `Tac` (short notation and three tactics for the generated files) |
+| `Search/Tabs/` | one line per table: `auto_table light 63` computes the table for the mask 63 from the word records (`wrecT`, in `Cert/W.lean`) and proves its specification |
+| `Search/F0/` .. `Search/F3/`, `Search/FR/` | the five searches, generated: `Rec`, `RecC` (the rule records, which give for each label what the search does next, and their check against the rule; format in `Cert/RDefs.lean`), `Def` (what soundness of a label means), `St` (the definitions of the labels), `Lab*` (each label is sound), `Task*` (the evaluated lemmas), `Node*` and `Top` (they are put together), `Final` (the cap) |
+| `Cert/` | the searches F4, F5 and FF0 to FF4, the word records with their check, and the assembly `Final5899` |
+| `LowerBounds/`, `Superperm/`, `Hunter/`, `PreimageChain/`, `Challenge.lean` | the written part of the proof and the libraries it uses |
+| `LowerLinks.lean`, `AlmanacSolution.lean` | from the theorem of `Cert/Final5899.lean` to the statement of the Almanac |
+| `checks/check_precompiled.py` | a check of the text: it fails if a Lean file uses `native_decide` or `reduceBool`. The proof does not need it |
+
+One search in short, with the names of F1:
+
+1. `Search/F1/St1.lean` has lines such as `noncomputable def a2928 : N := S2! T63 a2826 … H48 dead …`: the definition of a label, with its tables and its
+   successors.
+2. `Search/F1/Lab*.lean` has one lemma per label, `S t r d m M a`: no sequence with `t` links of weight 4, `r` rows, `d`
+   holes and potentials `m`, `M` can be missed by the definition `a`. The tactic `lab` builds the proof from the lemmas of
+   the successors.
+3. `Search/F1/Task*.lean` has the evaluated lemmas, `Yes! a q B`: the definition `a` answers `true` at the word `q` and the marks
+   `B`. This is where the time goes.
+4. `Search/F1/Node*.lean` puts these lemmas together up to the first row, and `Final.lean` states the cap.
+
+## What is trusted
+
+* The Lean kernel, its three standard axioms, and the statement in `AlmanacDefs.lean`.
+* Nothing about the generated files. A program outside this repository wrote the labels and chose where a search is cut into evaluated lemmas (the words and marks named in `Task*`). If a
+  successor, a mask, a potential or a set of marks were wrong, the kernel would refuse the lemma, because every lemma is
+  checked against the definitions in `St*.lean`, and the tables and rule records are proved equal to the definitions of the written proof.
+* The tactics and the commands in `Auto/Tac.lean` and `Auto/Tab.lean` only write proof terms. The kernel checks what they write.
+
+What to read for a review: the statements of `Auto/Sound.lean`, `Auto/Rule.lean` and `Auto/Ring.lean`, one of the
+directories in `Search/`, and `Cert/Final5899.lean`.
+
+## Cost
+
+Measured on one complete build from an empty folder (Lean 4.35.0): 111.2 CPU-hours for all 1,188 modules. It took 6.6 hours of wall
+time on a desktop computer with 32 CPU threads that did other work too. 20 modules ran at once for the first two hours, then 16.
+
+| search | visited prefixes | files `Task*` | µs per visit | CPU-hours |
+|---|---|---|---|---|
+| F0 | 1,874,560,806 | 189 | 98 | 50.9 |
+| F1 | 1,177,673,606 | 119 | 99 | 32.3 |
+| F2 | 201,052,839 | 21 | 100 | 5.6 |
+| F3 | 124,680,967 | 13 | 101 | 3.5 |
+| FR | 460,258,289 | 47 | 107 | 13.7 |
+| everything else | | | | 5.3 |
+
+The program that writes the files counts the visited prefixes. The other numbers are from the build.
+
+A `Task*` file took between 3 and 21 minutes, and the longest module (`Cert.F4.M0`) 34 minutes. All running modules together used at most 39.7 GB of
+memory. `Cert.F4.M0` alone used 11.4 GB, `Cert.F4.M1` 6.8 GB and `Cert.F5.M0` 5.7 GB. Every other module stayed below 3.2 GB, not counting the imported
+files, which the processes share.
+
+## Build
+
+Lean `leanprover/lean4:v4.35.0`, Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+```
+lake exe cache get
+LEAN_NUM_THREADS=8 lake build AlmanacSolution
+printf 'import AlmanacSolution\n#print axioms AlmanacSubmission.lower_seven\n' | lake env lean --stdin
 ```
 
-[Jay Pantone's bound 68](https://superpermutations.com/b/68) gives the same
-estimate with $`3^{3^{10^{16}+30}}`$ in place of $3^{739}$. The order of the
-error stays the same. The new constant has 353 decimal digits. This leaves
-open the sign of the error after $2(n-4)!$ and gives no new record words for
-small alphabets.
+`LEAN_NUM_THREADS` is the number of modules at the same time. A module can use more than one CPU thread, so the load can be higher. With 8 modules at once the
+111 CPU-hours are about 14 hours. A build that is stopped goes on with the same command: Lake keeps the finished modules.
 
-The statement in [AlmanacSolution.lean](AlmanacSolution.lean) asks for a word
-of at most the displayed length. The proof of
-`AlmanacSubmission.inverse_linear_upper` ends in [Triad/Joint.lean](Triad/Joint.lean).
-I used three constructions to cover the full range of $n$.
+## Sources and licences
 
-## Where 739 comes from
+My own files are under the Apache License 2.0, whose text is in [`LICENSE`](LICENSE). The files of other authors keep their licences.
 
-For **large alphabets** I use Pantone's reversible sweeps. The part of the
-alphabet on which the sweep runs has size $m$, the largest multiple of four
-at most $n-19$. I choose the largest integer $T$ satisfying
+The project includes Lean files from [jhalfar/superpermutations](https://github.com/jhalfar/superpermutations)
+(commit `64ab6a7`), from Zach Hunter and Uku Raudvere's
+[superpermutations-hunter](https://github.com/urdvr/superpermutations-hunter) (commit `d452221`) and from Jay
+Pantone's [superperm-upper-43-80](https://github.com/jaypantone/superperm-upper-43-80) (commit `c8fb7ff`), all
+under the Apache License 2.0, and from Xiaolong Liu's
+[superpermutations-preimage-chain-lower-bounds](https://github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds)
+(commit `8474c74`), under CC BY 4.0. The licence texts are in [`licenses/`](licenses/). Each changed file says
+at its top what changed. The fixes for Lean 4.35.0 follow the compatibility changes in Pantone's release "A
+polynomial error estimate for superpermutation length". [`NOTICE`](NOTICE) has the details, and
+[`SOURCES.tsv`](SOURCES.tsv) gives the SHA-256 of the original of every copied file. `sources.sha256` lists the SHA-256 of every file here. `AlmanacDefs.lean`,
+`AlmanacStatement.lean` and `AlmanacChallenge.lean` are the Almanac's files, unchanged.
 
-```math
-T^{21}\,3^{197}\le m^2.
-```
-
-I need $T\ge 3^{105}$. The exponent 1201 comes from
-$21\cdot105+197=2\cdot1201$. Taking $n\ge 3^{1201}+45$ leaves enough
-room for the split of the alphabet and guarantees $m\ge 3^{1201}$.
-The last step in `tight_design` checks the
-cost of assembling the word by integer arithmetic. The bound it checks,
-with $`P=262\cdot3^{116}`$ and $`Q=7\cdot3^{700}+4P^6`$, is
-
-```math
-2\bigl(38+(300+4\cdot2220)(4+12Q)\bigr)\le 3^{739}.
-```
-
-In the **middle range**, from $648^{54}$ up to that threshold, I reuse the
-quotient grid from [my bound 67](https://superpermutations.com/b/67).
-Here the dimension is at most 45. That lets me use a uniform estimate
-in [Sharp/Slim.lean](Sharp/Slim.lean) instead of the logarithmic factors
-in the general bound. The extra length is at most
-
-```math
-\frac{52\cdot2^{213}}{\sqrt n}\,(n-4)!
-\ \le\ 52\cdot2^{213}\sqrt n\,(n-5)!
-\ \le\ 3^{138+601}(n-5)!.
-```
-
-The last inequality uses $`52\cdot2^{213}\le3^{138}`$ and $n\le3^{1202}$.
-This is why it matters how early the sweep can start. Starting it later
-would increase the price of covering the middle range.
-
-For **smaller alphabets** I take one representative of each cyclic class
-on $n-4$ symbols, write it twice and concatenate the results. Four
-applications of the usual recursive construction suffice. The coefficient
-I need here is at most $`n^2\le(648^{54})^2\le3^{637}`$.
-
-## What changed in the sweep
-
-### Which positions have to be protected?
-
-A move changes one digit of a ternary tape. The construction has to keep
-other changes from interfering with the match. The useful quantity is how
-many positions can participate in a move on the *current* tape. It can be
-much smaller than the tape length.
-
-I start with [three runs of colours on a circle](Mosaic/Circle.lean).
-Moving a boundary changes one colour to the next. I use
-[copies of this construction](Mosaic/Supply.lean) to build the
-[matching rule](Interlace/Matcher.lean). It has two properties that I
-need at the same time.
-
-* For each colour, at most a fraction $200/3^{51}$ of tapes lack a move.
-* On each tape a set of at most $2^{75}+9$ positions contains every
-  forward and reverse move, across all three colours. A switch preserving
-  the checksum leaves that set unchanged.
-
-[ExplicitAccuracy.lean](Triad/ExplicitAccuracy.lean) uses the second
-bound to take $`L=54(2^{75}+9)\le3^{51}`$ in the isolation estimate.
-The full tape length enters a different estimate.
-
-### Recovering labels from a difference
-
-There are $64\cdot306=19584$ labels in the range I need. They fit in
-$`\mathbb{F}_{3^9}`$ with 99 elements to spare. I store
-$`(x,x^2+1)`$ in [the header](Triad/Header.lean), using 18 ternary digits.
-Given the difference between two such pairs for distinct labels, I can
-recover both labels in order. The first coordinate gives $y-x$. Dividing
-the second by the first gives $y+x$, and 2 is invertible in this field.
-The formal definition gives labels outside the range extra coordinates.
-
-I also changed how the sweep predicts the stopping point after a move.
-[Predict.lean](Triad/Predict.lean) uses two possible forecasts and a
-parity bit. In [Lanes.lean](Triad/Lanes.lean) I permute the first 112
-positions of the register so that the first two levels each fit in 80
-ternary digits and the third fits in 104. [FieldRoom.lean](Triad/FieldRoom.lean)
-checks that consecutive levels can use the space they share.
-
-### How long should the tracks be?
-
-I give several consecutive tracks the same length before shortening the
-next group. For track $i$, starting at zero, put $`W=185\cdot3^{44}`$
-and $`H=222\cdot3^{44}`$. The length is
-
-```math
-\left\lfloor\frac{m}{L(c_i+1)^2}\right\rfloor,\qquad
-c_i=\min\left(H+\left\lfloor i/W\right\rfloor,
-\left\lfloor\sqrt{6T/7}\right\rfloor\right).
-```
-
-[TrackLengths.lean](Triad/TrackLengths.lean) bounds the total space.
-[Moment.lean](Triad/Moment.lean) and [GeometricFee.lean](Triad/GeometricFee.lean)
-bound the fourth moment in the cost estimate. This gives the value of
-$P$ used above.
-
-## Checking the proof
-
-The project pins Lean 4.35.0 and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679).
-From the repository root, with the dependencies installed, run
-
-```sh
-lake build AlmanacSolution Triad.LogMatch
-lake build
-lake env lean Verification.lean
-```
-
-[Verification.lean](Verification.lean) prints the axioms of the submitted
-theorem and a selection of intermediate results. The submitted theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`.
-
-It also prints the axioms of separate results about matching in a fixed
-order. Pantone's rule attains the largest possible domain in this class.
-The definition is in [Optimal.lean](Triad/Optimal.lean), with the domain
-and rejection estimates in [Extremal.lean](Triad/Extremal.lean) and
-[LogMatch.lean](Triad/LogMatch.lean). The upper bound does not need these
-side results.
-
-## Sources
-
-I built on [Jay Pantone's proof](https://github.com/jaypantone/superpermutation-lean-proofs/tree/1ec49f486dae4f5097cd97a739871c1adaad580b)
-and [my earlier proof](https://github.com/jhalfar/superpermutation-almanac-lean/tree/442a1bd43afd0e9f2a9e98c2d9a201686a6d5b58).
-The latter uses [Pantone's bound 66](https://superpermutations.com/b/66).
-I used OpenAI Codex to develop the argument, formalize it and write the
-documentation. Claude helped check the mathematics and the text.
-
-[SOURCE.tsv](SOURCE.tsv) tracks the Lean files through those batches.
-[NOTICE](NOTICE) gives the credits and licence details. The
-[project checksums](checks/project.sha256) cover the inputs to the build
-and the inherited notices. Each submission replaces the previous proof
-files on `main`. [RESULTS.md](RESULTS.md) links to earlier batches.
+I developed this proof with OpenAI Codex and Claude.
