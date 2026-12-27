@@ -12,10 +12,8 @@ axioms of `AlmanacSubmission.lower_seven`. They have to be `propext`, `Classical
 The mathematics is that of my earlier proof of the same bound in
 [jhalfar/superpermutations](https://github.com/jhalfar/superpermutations): the model of standard configurations, the
 accounting at cost 134, and twelve finite searches (F0 to F5 for sequences of rows with 0 to 5 links of weight 4, FR for
-rings, FF0 to FF4 for profiles). My first kernel version is the ninth batch in
-[superpermutation-almanac-lean](https://github.com/jhalfar/superpermutation-almanac-lean) (commit `0734844`). Nearly all of its
-kernel time goes to F0, F1, F2, F3 and FR. In this version these five searches are written in another way, and the whole build took 111
-CPU-hours (see [Cost](#cost)). The other seven searches are unchanged.
+rings, FF0 to FF4 for profiles). Nearly all of the kernel time goes to F0, F1, F2, F3 and FR. These five searches are written so that
+the kernel has little to compute at each step (see [The idea](#the-idea)), and the whole build took 111 CPU-hours (see [Cost](#cost)).
 
 ## Terms
 
@@ -39,8 +37,8 @@ The files in the last column are in `LowerBounds/`.
 
 A search goes along a sequence of rows. At every step it knows the last word, the blocks used so far (the marks,
 a number `B` with 720 bits) and a label: the number of links of weight 4, the number of rows, the number of
-holes, and the two potentials. In the first version the kernel did arithmetic on the label at every step and read the
-rows that can follow a word (its word record) from a tree.
+holes, and the two potentials. The direct way is to do arithmetic on the label at every step and to read the rows that can
+follow a word (its word record) from a tree. The kernel is slow at both, so the five large searches avoid them.
 
 * **Every label is a constant.** The rule of a search looks only at the label, never at the marks. So I compute the graph of
   labels in advance. Each label becomes a definition that calls the definitions of its at most twelve successors. The kernel
