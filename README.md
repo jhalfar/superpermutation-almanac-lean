@@ -1,138 +1,170 @@
-# A lower bound for superpermutations on 7 symbols, checked by the Lean kernel
+# Every superpermutation on 7 symbols has at least 5,901 letters
 
-[`AlmanacSolution.lean`](AlmanacSolution.lean) states one result:
+This repository is one Lean submission to the [Superpermutation Almanac](https://superpermutations.com). A
+superpermutation on 7 symbols is a word that contains each of the 5,040 permutations of the symbols as a contiguous
+block.
 
-| statement | meaning |
-|---|---|
-| `Almanac.LowerBoundAt 7 5899` | every superpermutation on 7 symbols has length at least 5,899 |
-
-No module uses `native_decide`: the kernel evaluates every finite search. The last command under [Build](#build) prints the
-axioms of `AlmanacSubmission.lower_seven`. They have to be `propext`, `Classical.choice` and `Quot.sound`, and nothing else.
-
-The mathematics is that of my earlier proof of the same bound in
-[jhalfar/superpermutations](https://github.com/jhalfar/superpermutations): the model of standard configurations, the
-accounting at cost 134, and twelve finite searches (F0 to F5 for sequences of rows with 0 to 5 links of weight 4, FR for
-rings, FF0 to FF4 for profiles). Nearly all of the kernel time goes to F0, F1, F2, F3 and FR. These five searches are written so that
-the kernel has little to compute at each step (see [The idea](#the-idea)), and the whole build took 111 CPU-hours (see [Cost](#cost)).
-
-## Terms
-
-| term | meaning | defined in |
+| statement | file | meaning |
 |---|---|---|
-| block | the 7 rotations of a permutation of the 7 symbols; there are 720 blocks | |
-| link of weight `w` | the step from the last word of one block to the first word of the next, which overlap in `7 - w` symbols | `PSeq.lean` |
-| row, hole | a row is 1 to 6 blocks joined by links of weight 2; each block missing to 6 is a hole | `TRow` in `PSound.lean`, `holesT` in `PLevels.lean` |
-| sequence | rows joined by links of weight 3 or 4, with no block used twice | `IsSeq` in `PSeq.lean` |
-| standard configuration | the form into which the proof brings a superpermutation: a kernel and the components that hang on it, all of them made of rows | `NConfig` in `NConfig.lean` |
-| accounting at cost 134 | the counting argument that no such configuration costs 134 or less, from the results of the twelve searches | `no_config_134` in `PTheorem.lean` |
-| cap | an upper limit for the number of rows of a sequence with a given number of holes; F0 to F5 prove the caps | `SeqCapLt` in `PLevels.lean`, numbers in `PTables.lean` |
-| ring | a sequence whose end is joined to its start by a link of weight 3; FR proves its caps | `Closes` in `PSeq.lean`, `RingCapT` in `PLevels.lean` |
-| profile | a list of chains (sequences without links of weight 4), each with at least so many rows and at most so many holes; FF0 to FF4 prove that five profiles do not exist | `NoProfile` in `PModel.lean` |
-| potential | a linear function of the numbers of rows, holes and links; a search keeps its least and its largest value so far, and leaves out a sequence when it is enough to search its reversal | `potN`, `potS` in `KSearch.lean`, proof in `KPot.lean` |
-| mask | six bits: which lengths of the next row are worth a visit | `KSearch.lean` |
+| `Almanac.LowerBoundAt 7 5901` | [`AlmanacSolution.lean`](AlmanacSolution.lean), theorem `lower_seven` | every superpermutation on 7 symbols has length at least 5,901 |
 
-The files in the last column are in `LowerBounds/`.
+I submitted a Lean proof of [5,900](https://superpermutations.com/b/63) to the Almanac on 19 November 2026. On 27 November Stefan Djokovic published a Lean
+proof of 5,900 that uses my formalization of the reduction and evaluates the searches much faster. Most searches for
+several pieces at once in this repository, and the proof that they are complete, are based on his work (see
+[Credits](#credits)).
 
-## The idea
+The finite searches are evaluated with `native_decide`, so the theorem trusts the Lean compiler as well as the kernel.
 
-A search goes along a sequence of rows. At every step it knows the last word, the blocks used so far (the marks,
-a number `B` with 720 bits) and a label: the number of links of weight 4, the number of rows, the number of
-holes, and the two potentials. The direct way is to do arithmetic on the label at every step and to read the rows that can
-follow a word (its word record) from a tree. The kernel is slow at both, so the five large searches avoid them.
+## Main idea of the proof
 
-* **Every label is a constant.** The rule of a search looks only at the label, never at the marks. So I compute the graph of
-  labels in advance. Each label becomes a definition that calls the definitions of its at most twelve successors. The kernel
-  only unfolds definitions, and never compares or subtracts at a label.
-* **Every table entry already contains its successors.** For a word, the entry lists the rows that can follow, with the
-  marks and the last words written out as numbers. A row with a used block is skipped by one test of `B`.
-* **Labels with the same definition share it.** F0 has 151,691 labels but 18,592 definitions, because the potentials are
-  rounded to multiples of 10. Rounding makes the search a little longer and never loses a sequence: the rule allows more when
-  the potentials are rounded outwards (`CutMono` in `Auto/Sound.lean`, proved by `cutR_mono` in `Auto/Rule.lean`).
+A word that contains all permutations gives a Hamiltonian path in the graph whose vertices are the permutations and
+whose edges carry the number of letters to add. A theorem about standard configurations (`LowerBounds/N*.lean`) turns
+such a path into a system of rows. A row is a chain of at most six rotation classes: edges of weight 1 run through a
+class, and an edge of weight 2 leads to the next one. A row with fewer than six classes has holes, one for each class that
+is missing. The links between rows have weight 3 or more. The theorem gives a cost to each configuration and says: if no
+valid configuration on 7 symbols has cost at most 136, then every superpermutation has at least 5,901 letters.
 
-The definition of a label is a function `Nat → Nat → Bool` of the last word and the marks. The Lean files call it a *state*. It
-answers `true` if the search below it ends without a sequence that breaks the cap.
+So suppose that a configuration of cost at most 136 exists.
+
+1. I cut it at its expensive links into pieces. A piece is a sequence of rows joined by links of weight 3 and 4, or a
+   ring, which closes up. A piece with $`r`$ rows, $`h`$ holes and $`t`$ links of weight 4 has value $`r-h-5t`$ and
+   weight $`h+6t`$. The accounting (`LowerBounds/A16*.lean`) shows that the pieces have total value at least 40 and
+   total weight at most 96.
+2. The pieces use different rotation classes, except for a small number that they can share. This limits their total
+   value, and a finite search can find the limit. The statements K0 to K10 bound one sequence: with exactly
+   $`s`$ links of weight 4 and $`x`$ holes, where $`x \le 96-6s`$, it has at most $`D_s(x)`$ rows. The numbers
+   $`D_s(x)`$ are a table in `LowerBounds/K16Tables.lean`. One sequence alone then has value at most 39.
+3. The joint statements T1 to T9 bound the total value of two to five pieces, for each combination of sequences and
+   rings that the table alone does not exclude. With them every case of step 1 is impossible.
+
+Each of these statements is proved by a search. It takes a counterexample with the fewest rows and builds it row by
+row. By symmetry the first row starts with the permutation `1234567`. The search can stop early at many places, because
+all parts of a shortest counterexample obey the bounds that are already known, and because the counterexample can be
+read backwards or have its equal pieces exchanged. For every rule there is a proof that it keeps a counterexample if
+there is one. A search that ends without a find therefore proves its statement.
+
+The two layers that take most of the time work as follows.
+
+* For one sequence, the arithmetic of the bounds does not depend on the words. `Seven/Diagram.lean` compiles it into a
+  finite diagram of states before the search. A program builds the diagram, and a separate check in Lean, proved
+  correct, accepts it only if its tests are safe. The search then walks through the words and the diagram together
+  (`Fast7/Bulk.lean`). Most parts of K0 to K4 run a faster version of this search, which reads the moves and the diagram
+  from byte tables (`Fast7/Swift.lean`). It first compares every table entry with the record it stands for, and runs the
+  search of `Fast7/Bulk.lean` if one of them differs. `Fast7/SwiftEq.lean` proves that both versions give the same result
+  for all arguments.
+* For several pieces, T1 to T5 use Stefan Djokovic's `FastJ16Search` with further rules: tables of lower bounds on the
+  price of the next row, a splice rule for a row that continues an earlier one, and a filter that uses the holes of the
+  previous row. T6 to T9 use my own search, `LowerBounds/J16Search.lean`.
+
+Most searches are cut into parts by the state they have reached at a fixed depth. One file evaluates one part or several
+parts, and some searches have only one file. No search uses the result of another one, so Lake can build these files side by
+side. Only `DualAudit.lean` waits for `Seven/SeedAtom.lean`, because it uses definitions from that file. The assembly proves
+that the parts cover all cases.
 
 ## Map of the modules
 
-| directory | content |
+[`SevenLower27.lean`](SevenLower27.lean) proves the final theorem, [`AlmanacSolution.lean`](AlmanacSolution.lean) states
+it for the Almanac, and [`Checkpoint.lean`](Checkpoint.lean) prints its statement and its axioms.
+
+| modules | contents |
 |---|---|
-| `Auto/` | the method: `Core` (the definitions that the kernel evaluates), `Sound` (one step is sound, and the whole search gives `KStmt16`, the statement of the written proof about F0 to F5, in `LowerBounds/K16Sound.lean`), `Step` (links of weight 4), `Rule` (from the search to the cap `PS.SeqCapLt`), `Ring` and `RingRule` (the same for the rings of FR), `Tab` (the command that writes a table and proves what it lists), `Mac` and `Tac` (short notation and three tactics for the generated files) |
-| `Search/Tabs/` | one line per table: `auto_table light 63` computes the table for the mask 63 from the word records (`wrecT`, in `Cert/W.lean`) and proves its specification |
-| `Search/F0/` .. `Search/F3/`, `Search/FR/` | the five searches, generated: `Rec`, `RecC` (the rule records, which give for each label what the search does next, and their check against the rule; format in `Cert/RDefs.lean`), `Def` (what soundness of a label means), `St` (the definitions of the labels), `Lab*` (each label is sound), `Task*` (the evaluated lemmas), `Node*` and `Top` (they are put together), `Final` (the cap) |
-| `Cert/` | the searches F4, F5 and FF0 to FF4, the word records with their check, and the assembly `Final5899` |
-| `LowerBounds/`, `Superperm/`, `Hunter/`, `PreimageChain/`, `Challenge.lean` | the written part of the proof and the libraries it uses |
-| `LowerLinks.lean`, `AlmanacSolution.lean` | from the theorem of `Cert/Final5899.lean` to the statement of the Almanac |
-| `checks/check_precompiled.py` | a check of the text: it fails if a Lean file uses `native_decide` or `reduceBool`. The proof does not need it |
+| `Hunter/`, `PreimageChain/`, `Superperm/`, `Challenge.lean` | words, the graph of permutations, the links between the definitions of the authors |
+| `N*`, `S*` in `LowerBounds/` | standard configurations and the theorem about their cost |
+| `D*`, `P*`, `K*`, `A15*`, `J15*` in `LowerBounds/` | parts of my proofs of 5,899 and 5,900 that are used again: tables, rules, engines and their completeness |
+| `ChainCapacity*`, `ComponentCapacity*`, `JCoverage`, `JEntryTree`, `JLinks`, `LemmaZ*`, `TheoremA`, `TheoremBCore` in `LowerBounds/` | capacity of chains and components, the links between components, and general lower bounds, from my earlier proofs |
+| `A16*`, `K16*`, `J16*`, `F5901.lean` in `LowerBounds/` | the accounting for 5,901, the statements K and T, and the bound from these statements |
+| `Fast*`, `Merit*`, `Rim*`, `Scalar*`, `Seed*` in `LowerBounds/` | the joint search of Stefan Djokovic and variants of it, with proofs |
+| `Seven/`, `FiveJ/` | the diagram for one sequence, the rules for several pieces, the T searches and their assembly |
+| `Fast7/`, `Pivot*`, `Braid*`, `Flash*`, `Bulk*`, `Batch*`, `Toll*`, `Twin*` | the fast search for one sequence and its completeness, the searches for K0 to K4 |
+| `Prior*`, `Hinge*`, `CheckD*`, `Upper7Peak.lean`, `Upper8Peak.lean` | K5 to K8 |
+| `Dual*`, `Fare*`, `RimGate.lean`, `NineGate.lean`, `Reduced.lean`, `Window.lean`, `Order.lean`, `Short.lean`, `Exclude.lean`, `Guarded.lean` | the statement T3 for two rings and a sequence |
+| the other files at the top level | small steps of the completeness proofs |
 
-One search in short, with the names of F1:
+These files hold the finite searches:
 
-1. `Search/F1/St1.lean` has lines such as `noncomputable def a2928 : N := S2! T63 a2826 … H48 dead …`: the definition of a label, with its tables and its
-   successors.
-2. `Search/F1/Lab*.lean` has one lemma per label, `S t r d m M a`: no sequence with `t` links of weight 4, `r` rows, `d`
-   holes and potentials `m`, `M` can be missed by the definition `a`. The tactic `lab` builds the proof from the lemmas of
-   the successors.
-3. `Search/F1/Task*.lean` has the evaluated lemmas, `Yes! a q B`: the definition `a` answers `true` at the word `q` and the marks
-   `B`. This is where the time goes.
-4. `Search/F1/Node*.lean` puts these lemmas together up to the first row, and `Final.lean` states the cap.
+| statement | about | files | number of files |
+|---|---|---|---:|
+| K0 to K4 | a sequence with 0 to 4 links of weight 4 | `Fast7/BK*.lean`, `CheckK*.lean` | 1,965 |
+| start of K0 to K4 | short sequences | `Seven/Initial*.lean` | 5 |
+| K5 to K10 | a sequence with 5 to 10 links of weight 4 | `CheckD*.lean`, `Seven/D9.lean`, `Seven/D10.lean` | 13 |
+| T1 | two sequences | `Seven/` with `ClaspBand`, `ClaspFullBand`, `RidgeBand`, `WholeBand` | 217 |
+| T2 | a ring and a sequence, ten ranges of holes and values of the ring | `Seven/` with `Tree*Band`, `CyclicUpperBand`, `CyclicUpperCBand`, `CrownLowerBand`, `CrownLowerCBand`, `Js*` (without `JsFourth*`), `RimE*`, `RimG*`, `J1*`, `J2*`, `J3*` | 358 |
+| T3 | two rings and a sequence | `Seven/` with `FareBand`, `RimBand`, `FareGate*`, `NineResult` | 24 |
+| T4 | a ring and two sequences | `Seven/JsFourth*.lean` | 6 |
+| T5 | three sequences | `Seven/Profit*.lean` | 6 |
+| T6 | three rings and a sequence | `Seven/Six*.lean` | 21 |
+| T7 | two rings and two sequences | `Seven/Middle*.lean` | 9 |
+| T8, T9 | one ring with three sequences, four rings with one | `Seven/LastEight.lean`, `Seven/LastNine.lean` | 2 |
+| tables and short lists | rings with at most 63 holes, five profiles of the 5,899 proof, two small lists | `Seven/Ring63*.lean`, `Seven/Bands0t127.lean`, `LowerBounds/PProfNative.lean`, `DualAudit.lean`, `Seven/SeedAtom.lean` | 8 |
 
-## What is trusted
+## Build and check
 
-* The Lean kernel, its three standard axioms, and the statement in `AlmanacDefs.lean`.
-* Nothing about the generated files. A program outside this repository wrote the labels and chose where a search is cut into evaluated lemmas (the words and marks named in `Task*`). If a
-  successor, a mask, a potential or a set of marks were wrong, the kernel would refuse the lemma, because every lemma is
-  checked against the definitions in `St*.lean`, and the tables and rule records are proved equal to the definitions of the written proof.
-* The tactics and the commands in `Auto/Tac.lean` and `Auto/Tab.lean` only write proof terms. The kernel checks what they write.
+Lean `leanprover/lean4:v4.35.0`, Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`:
 
-What to read for a review: the statements of `Auto/Sound.lean`, `Auto/Rule.lean` and `Auto/Ring.lean`, one of the
-directories in `Search/`, and `Cert/Final5899.lean`.
+```
+python3 checks/check_precompiled.py
+lake exe cache get
+lake build Checkpoint AlmanacSolution
+```
+
+The first command needs Python 3.11 or newer. It reads the sources only and fails if a search depends on a definition
+that is not compiled to a library, since such a search runs many times slower. Lake runs several files at once, and
+`LEAN_NUM_THREADS` limits them.
+
+The build ends with the statement and the axioms:
+
+```
+SuperpermLowerBounds.Seven.Prefix.Grid.lower_seven : Almanac.LowerBoundAt 7 5901
+```
+
+[`sources.sha256`](sources.sha256) lists the SHA-256 of the files.
 
 ## Cost
 
-Measured on one complete build from an empty folder (Lean 4.35.0): 111.2 CPU-hours for all 1,188 modules. It took 6.6 hours of wall
-time on a desktop computer with 32 CPU threads that did other work too. 20 modules ran at once for the first two hours, then 16.
+The build took 727 CPU hours. This is the sum over all modules of the final build, each counted once. I measured it on a
+desktop computer with 32 CPU threads that did other work too. Part of the modules was built again after a change of the
+sources, so there is no wall time for one complete build.
 
-| search | visited prefixes | files `Task*` | µs per visit | CPU-hours |
-|---|---|---|---|---|
-| F0 | 1,874,560,806 | 189 | 98 | 50.9 |
-| F1 | 1,177,673,606 | 119 | 99 | 32.3 |
-| F2 | 201,052,839 | 21 | 100 | 5.6 |
-| F3 | 124,680,967 | 13 | 101 | 3.5 |
-| FR | 460,258,289 | 47 | 107 | 13.7 |
-| everything else | | | | 5.3 |
+| files | CPU hours |
+|---|---:|
+| K0 to K4 | 314.1 |
+| T1 | 168.1 |
+| T6 | 91.3 |
+| T2 | 89.5 |
+| the other searches | 63.3 |
+| files without a search | 0.9 |
 
-The program that writes the files counts the visited prefixes. The other numbers are from the build.
+The longest file, `Seven/ClaspBand923_924.lean`, took 18.6 hours. No file used more than 3 GB of memory of its own, and the
+running files share the memory of the imported files.
 
-A `Task*` file took between 3 and 21 minutes, and the longest module (`Cert.F4.M0`) 34 minutes. All running modules together used at most 39.7 GB of
-memory. `Cert.F4.M0` alone used 11.4 GB, `Cert.F4.M1` 6.8 GB and `Cert.F5.M0` 5.7 GB. Every other module stayed below 3.2 GB, not counting the imported
-files, which the processes share.
+## What is trusted
 
-## Build
+`lower_seven` depends on `propext`, `Classical.choice` and `Quot.sound`, and on one axiom for each search that
+`native_decide` evaluated, 2,638 in all. The name of such an axiom ends in `._native.native_decide.ax_1_1` or a similar
+number. It says that the compiled program returned the value in the theorem. So for these values the proof trusts the Lean
+compiler and runtime. The searches run from a shared library that Lake builds from the definitions in this package, so the
+proof also trusts the C compiler and the linker of the Lean toolchain, and Lake for building and loading that library. The
+kernel checks everything else. There is no other axiom. The only `sorry` is in `AlmanacChallenge.lean`, the file of the
+Almanac that states what is to be proved. The proof does not import it.
 
-Lean `leanprover/lean4:v4.35.0`, Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+The programs that built the tables and chose the parts are not trusted. Lean checks each table where it is used, and the
+cover of the parts is a theorem.
 
-```
-lake exe cache get
-LEAN_NUM_THREADS=8 lake build AlmanacSolution
-printf 'import AlmanacSolution\n#print axioms AlmanacSubmission.lower_seven\n' | lake env lean --stdin
-```
+## Credits
 
-`LEAN_NUM_THREADS` is the number of modules at the same time. A module can use more than one CPU thread, so the load can be higher. With 8 modules at once the
-111 CPU-hours are about 14 hours. A build that is stopped goes on with the same command: Lake keeps the finished modules.
+The joint search for T1 to T5 is based on the faster search in Stefan Djokovic's Lean proof of 5,900
+([superpermutation-almanac-lean](https://github.com/StefanDjokovic/superpermutation-almanac-lean), commit `d8beb42a`).
+Five of his files are included unchanged, and 59 are adapted from them. All evaluations for T1 to T5, 611 of the 643 for
+T1 to T9, use these files. [`NOTICE.md`](NOTICE.md) lists them.
 
-## Sources and licences
+The reduction from words to paths uses the
+[Hunter-Raudvere library](https://github.com/urdvr/superpermutations-hunter) and Xiaolong Liu's
+[preimage-chain library](https://github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds).
+`Challenge.lean` is from Jay Pantone's [superperm-upper-43-80](https://github.com/jaypantone/superperm-upper-43-80), and
+`AlmanacDefs.lean` is the definitions file of the Almanac. The earlier parts of my proof, with a written version of the
+argument, are in [jhalfar/superpermutations](https://github.com/jhalfar/superpermutations). I developed this proof with
+OpenAI Codex and Claude.
 
-My own files are under the Apache License 2.0, whose text is in [`LICENSE`](LICENSE). The files of other authors keep their licences.
-
-The project includes Lean files from [jhalfar/superpermutations](https://github.com/jhalfar/superpermutations)
-(commit `64ab6a7`), from Zach Hunter and Uku Raudvere's
-[superpermutations-hunter](https://github.com/urdvr/superpermutations-hunter) (commit `d452221`) and from Jay
-Pantone's [superperm-upper-43-80](https://github.com/jaypantone/superperm-upper-43-80) (commit `c8fb7ff`), all
-under the Apache License 2.0, and from Xiaolong Liu's
-[superpermutations-preimage-chain-lower-bounds](https://github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds)
-(commit `8474c74`), under CC BY 4.0. The licence texts are in [`licenses/`](licenses/). Each changed file says
-at its top what changed. The fixes for Lean 4.35.0 follow the compatibility changes in Pantone's release "A
-polynomial error estimate for superpermutation length". [`NOTICE`](NOTICE) has the details, and
-[`SOURCES.tsv`](SOURCES.tsv) gives the SHA-256 of the original of every copied file. `sources.sha256` lists the SHA-256 of every file here. `AlmanacDefs.lean`,
-`AlmanacStatement.lean` and `AlmanacChallenge.lean` are the Almanac's files, unchanged.
-
-I developed this proof with OpenAI Codex and Claude.
+My own files are under the Apache License 2.0, whose text is in [`LICENSE`](LICENSE). It does not cover the files of the
+other authors. [`NOTICE.md`](NOTICE.md) gives their sources and the changes, and where there is a licence text, it is in
+[`licenses/`](licenses).

@@ -1,12 +1,337 @@
-# The root Lake project of a Superpermutation Almanac batch submission: every superpermutation on 7 symbols
-# has at least 5,899 letters, with every finite search evaluated by the kernel (no native_decide).
-name = "almanac_submission"
+name = "superpermutations_7_5901"
+version = "0.1.0"
+defaultTargets = ["Checkpoint"]
 
-# The four reserved Almanac libraries, with their files at the repository root: each has only its name
-# and no srcDir. The judge overwrites AlmanacDefs.lean, AlmanacStatement.lean and AlmanacChallenge.lean
-# with its own.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
 [[lean_lib]]
 name = "AlmanacDefs"
+
+[[lean_lib]]
+name = "BatchGlue"
+
+[[lean_lib]]
+name = "BatchRun"
+
+[[lean_lib]]
+name = "BraidAdmit"
+
+[[lean_lib]]
+name = "BraidEarlier"
+
+[[lean_lib]]
+name = "BraidGrant"
+
+[[lean_lib]]
+name = "BraidReady"
+
+[[lean_lib]]
+name = "BraidStep"
+
+[[lean_lib]]
+name = "BulkReady"
+
+[[lean_lib]]
+name = "BulkSound"
+
+[[lean_lib]]
+name = "BulkStep"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "CheckD5Prior0"
+
+[[lean_lib]]
+name = "CheckD5Prior100"
+
+[[lean_lib]]
+name = "CheckD5Prior200"
+
+[[lean_lib]]
+name = "CheckD5Prior300"
+
+[[lean_lib]]
+name = "CheckD5Prior400"
+
+[[lean_lib]]
+name = "CheckD5Prior500"
+
+[[lean_lib]]
+name = "CheckD5Prior600"
+
+[[lean_lib]]
+name = "CheckD5Prior700"
+
+[[lean_lib]]
+name = "CheckD6Prior"
+
+[[lean_lib]]
+name = "CheckD7Peak"
+
+[[lean_lib]]
+name = "CheckD8Peak"
+
+[[lean_lib]]
+name = "CheckK0A493M8"
+
+[[lean_lib]]
+name = "CheckK0A494M11"
+
+[[lean_lib]]
+name = "CheckK1A404D28M19"
+
+[[lean_lib]]
+name = "CheckK1A632M8"
+
+[[lean_lib]]
+name = "Divide"
+
+[[lean_lib]]
+name = "DivideCheck"
+
+[[lean_lib]]
+name = "DropFour"
+
+[[lean_lib]]
+name = "DualAudit"
+
+[[lean_lib]]
+name = "DualData"
+
+[[lean_lib]]
+name = "DualMask"
+
+[[lean_lib]]
+name = "DualNormal"
+
+[[lean_lib]]
+name = "DualReady"
+
+[[lean_lib]]
+name = "DualReplace"
+
+[[lean_lib]]
+name = "DualRide"
+
+[[lean_lib]]
+name = "DualRideSound"
+
+[[lean_lib]]
+name = "DualTrace"
+
+[[lean_lib]]
+name = "Exclude"
+
+[[lean_lib]]
+name = "Fare"
+
+[[lean_lib]]
+name = "FareGate"
+
+[[lean_lib]]
+name = "FareGo"
+
+[[lean_lib]]
+name = "FareReady"
+
+[[lean_lib]]
+name = "FareSound"
+
+[[lean_lib]]
+name = "Fast7"
+
+[[lean_lib]]
+name = "FiveJ"
+
+[[lean_lib]]
+name = "FlashCuts"
+
+[[lean_lib]]
+name = "FlashGrant"
+
+[[lean_lib]]
+name = "FlashReady"
+
+[[lean_lib]]
+name = "FlashZero"
+
+[[lean_lib]]
+name = "Forms22"
+
+[[lean_lib]]
+name = "Guarded"
+
+[[lean_lib]]
+name = "HingeBridge"
+
+[[lean_lib]]
+name = "HingeGrant"
+
+[[lean_lib]]
+name = "HingeMark"
+
+[[lean_lib]]
+name = "HingePaint"
+
+[[lean_lib]]
+name = "HingePeak"
+
+[[lean_lib]]
+name = "HingeReady"
+
+[[lean_lib]]
+name = "HingeReturn"
+
+[[lean_lib]]
+name = "HingeRows"
+
+[[lean_lib]]
+name = "HingeSound"
+
+[[lean_lib]]
+name = "HingeSweep"
+
+[[lean_lib]]
+name = "HingeWalk"
+
+[[lean_lib]]
+name = "Hunter"
+
+[[lean_lib]]
+name = "LowerBounds"
+
+[[lean_lib]]
+name = "NineGate"
+
+[[lean_lib]]
+name = "Omit"
+
+[[lean_lib]]
+name = "Order"
+
+[[lean_lib]]
+name = "PivotBraidK"
+
+[[lean_lib]]
+name = "PivotBulk"
+
+[[lean_lib]]
+name = "PivotBulkK"
+
+[[lean_lib]]
+name = "PivotCaps"
+
+[[lean_lib]]
+name = "PivotCompile"
+
+[[lean_lib]]
+name = "PivotEntry"
+
+[[lean_lib]]
+name = "PivotFlash"
+
+[[lean_lib]]
+name = "PivotFlashK"
+
+[[lean_lib]]
+name = "PivotForced"
+
+[[lean_lib]]
+name = "PivotFour"
+
+[[lean_lib]]
+name = "PivotLevels"
+
+[[lean_lib]]
+name = "PivotReady"
+
+[[lean_lib]]
+name = "Planned"
+
+[[lean_lib]]
+name = "PreimageChain"
+
+[[lean_lib]]
+name = "PriorAssemble5"
+
+[[lean_lib]]
+name = "PriorSeed"
+
+[[lean_lib]]
+name = "PriorSteps"
+
+[[lean_lib]]
+name = "Reduced"
+
+[[lean_lib]]
+name = "Replay"
+
+[[lean_lib]]
+name = "RimGate"
+
+[[lean_lib]]
+name = "Safe"
+
+[[lean_lib]]
+name = "Seven"
+
+[[lean_lib]]
+name = "SevenLower27"
+
+[[lean_lib]]
+name = "Short"
+
+[[lean_lib]]
+name = "SpliceGate"
+
+[[lean_lib]]
+name = "SplitClass"
+
+[[lean_lib]]
+name = "Superperm"
+
+[[lean_lib]]
+name = "ThirdReady"
+
+[[lean_lib]]
+name = "TollFast"
+
+[[lean_lib]]
+name = "TollRows"
+
+[[lean_lib]]
+name = "TwinReady"
+
+[[lean_lib]]
+name = "TwinRun"
+
+[[lean_lib]]
+name = "TwinSound"
+
+[[lean_lib]]
+name = "TwinStep"
+
+[[lean_lib]]
+name = "Upper7Peak"
+
+[[lean_lib]]
+name = "Upper8Peak"
+
+[[lean_lib]]
+name = "Window"
+
+[[lean_lib]]
+name = "Checkpoint"
+
+[[lean_lib]]
+name = "CheckedEngine"
+roots = ["LowerBounds.PSearch", "LowerBounds.KSearch", "LowerBounds.K16Search", "Seven.Base", "Seven.Dominant", "Seven.Flat", "Seven.Diagram", "Fast7.Trim", "Fast7.Scan", "Fast7.Turn", "Fast7.Packed", "Fast7.Train", "Fast7.Hinge", "Fast7.Braid", "Fast7.Flash", "Fast7.Peak", "Fast7.Bulk", "Fast7.Bytes", "Fast7.Swift", "Fast7.Wind", "Fast7.Tilt", "LowerBounds.K16Tables", "Seven.Profile", "TwinRun", "LowerBounds.J15Search", "LowerBounds.J16Search", "LowerBounds.J16Tables", "Seven.ThinMask", "BatchRun", "FiveJ.Search", "Seven.Merit", "LowerBounds.DomTables", "LowerBounds.FastK16Search", "Seven.Scalar", "LowerBounds.MeritJ16Search", "Seven.Ride", "Seven.MeritTests", "Seven.PocketDef", "Seven.PocketTrail", "Seven.Wallet", "LowerBounds.FastJ16Search", "Seven.SeedMask", "LowerBounds.SeedJ16Search", "Seven.SeedRide", "LowerBounds.ScalarJ16Search", "Seven.ScalarRide", "LowerBounds.RimJ16Search", "Seven.RimRide", "Seven.SeedFuse", "Seven.ScalarFuse", "Seven.Prices", "Seven.Hops", "Seven.Cedar", "Seven.Alpine", "Seven.Bank", "HingePeak", "Forms22", "DualMask", "DualRide", "Fare", "FareGo", "Seven.PriceA", "Seven.PriceAGo", "Seven.Summit", "Seven.SummitGo", "Seven.CanopyGo", "Seven.BoughGo", "Seven.TiltA", "Seven.Crown", "Seven.RingSlope", "Seven.Cyclic", "Seven.Tally", "Seven.Rake", "Seven.Silo", "Seven.RidgeDef", "Seven.RidgeWallet", "Seven.ClaspDef", "Seven.ClaspWallet", "Seven.ClaspBank", "Seven.ClaspTally", "Seven.ClaspRake", "Seven.ClaspSilo", "Seven.ClaspCrowd", "Seven.RidgeBank", "Seven.RidgeTally", "Seven.RidgeRake", "Seven.RidgeSilo", "Seven.RidgeCrowd"]
+precompileModules = true
 
 [[lean_lib]]
 name = "AlmanacStatement"
@@ -16,45 +341,3 @@ name = "AlmanacChallenge"
 
 [[lean_lib]]
 name = "AlmanacSolution"
-
-# Jay Pantone's statements file (Covers), from github.com/jaypantone/superperm-upper-43-80 at c8fb7ff.
-[[lean_lib]]
-name = "Challenge"
-
-# The modules of the Hunter-Raudvere library that the proof needs (github.com/urdvr/superpermutations-hunter).
-[[lean_lib]]
-name = "Hunter"
-
-# The modules of Xiaolong Liu's preimage-chain library that the proof needs
-# (github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds).
-[[lean_lib]]
-name = "PreimageChain"
-
-# From github.com/jhalfar/superpermutations: the bridge to Hunter.Ssuper (proofs/lean/words) and the
-# lower-bound development (proofs/lean/lower, proofs/lean/n7).
-[[lean_lib]]
-name = "Superperm"
-
-[[lean_lib]]
-name = "LowerBounds"
-
-# The searches F4, F5 and FF0 to FF4: the engines, their proofs, the tables, their checks and the evaluated lemmas
-# (see README.md). The evaluated modules are many and each is a long kernel computation.
-[[lean_lib]]
-name = "Cert"
-
-# The searches F0 to F3 and FR as constants: the soundness proof (Auto) and the generated files (Search).
-[[lean_lib]]
-name = "Auto"
-
-[[lean_lib]]
-name = "Search"
-
-# The linking lemma: the Almanac template from the theorem of Cert.Final5899.
-[[lean_lib]]
-name = "LowerLinks"
-
-[[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"

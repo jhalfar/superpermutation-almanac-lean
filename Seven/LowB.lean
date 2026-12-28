@@ -1,0 +1,183 @@
+import Seven.PartCover
+import Seven.CrownEq
+import Seven.RideScalar
+import Seven.CrownLowerBand0_1
+import Seven.CrownLowerBand1_2
+import Seven.CrownLowerBand2_3
+import Seven.CrownLowerBand3_4
+import Seven.CrownLowerBand4_5
+import Seven.CrownLowerBand5_6
+import Seven.CrownLowerBand6_7
+import Seven.CrownLowerBand7_8
+import Seven.CrownLowerBand8_9
+import Seven.CrownLowerBand9_10
+import Seven.CrownLowerBand10_11
+import Seven.CrownLowerBand11_12
+import Seven.CrownLowerBand12_13
+import Seven.CrownLowerBand13_14
+import Seven.CrownLowerBand14_15
+import Seven.CrownLowerBand15_16
+import Seven.CrownLowerBand16_17
+import Seven.CrownLowerBand17_18
+import Seven.CrownLowerBand18_19
+import Seven.CrownLowerBand19_20
+import Seven.CrownLowerBand20_21
+import Seven.CrownLowerBand21_22
+import Seven.CrownLowerBand22_23
+import Seven.CrownLowerBand23_24
+import Seven.CrownLowerBand24_25
+import Seven.CrownLowerBand25_26
+import Seven.CrownLowerBand26_27
+import Seven.CrownLowerBand27_28
+import Seven.CrownLowerBand28_29
+import Seven.CrownLowerBand29_30
+import Seven.CrownLowerBand30_31
+import Seven.CrownLowerBand31_32
+import Seven.CrownLowerBand32_33
+import Seven.CrownLowerBand33_34
+import Seven.CrownLowerBand34_35
+import Seven.CrownLowerBand35_36
+import Seven.CrownLowerBand36_37
+import Seven.CrownLowerBand37_38
+import Seven.CrownLowerBand38_39
+import Seven.CrownLowerBand39_40
+import Seven.CrownLowerBand40_41
+import Seven.CrownLowerBand41_42
+import Seven.CrownLowerBand42_43
+import Seven.CrownLowerBand43_44
+import Seven.CrownLowerBand44_45
+import Seven.CrownLowerBand45_46
+import Seven.CrownLowerBand46_47
+import Seven.CrownLowerBand47_48
+import Seven.CrownLowerBand48_49
+import Seven.CrownLowerBand49_52
+import Seven.CrownLowerBand52_53
+import Seven.CrownLowerBand53_54
+import Seven.CrownLowerBand54_55
+import Seven.CrownLowerBand55_57
+import Seven.CrownLowerBand57_58
+import Seven.CrownLowerBand58_59
+import Seven.CrownLowerBand59_61
+import Seven.CrownLowerBand61_62
+import Seven.CrownLowerBand62_63
+import Seven.CrownLowerBand63_65
+import Seven.CrownLowerBand65_66
+import Seven.CrownLowerBand66_67
+import Seven.CrownLowerBand67_68
+import Seven.CrownLowerBand68_69
+import Seven.CrownLowerBand69_70
+import Seven.CrownLowerBand70_71
+import Seven.CrownLowerBand71_73
+import Seven.CrownLowerBand73_75
+import Seven.CrownLowerBand75_76
+import Seven.CrownLowerBand76_77
+import Seven.CrownLowerBand77_78
+import Seven.CrownLowerBand78_79
+import Seven.CrownLowerBand79_80
+import Seven.CrownLowerBand80_81
+import Seven.CrownLowerBand81_82
+import Seven.CrownLowerBand82_83
+import Seven.CrownLowerBand83_84
+import Seven.CrownLowerBand84_85
+import Seven.CrownLowerBand85_86
+import Seven.CrownLowerBand86_87
+import Seven.CrownLowerBand87_88
+import Seven.CrownLowerBand88_89
+import Seven.CrownLowerBand89_90
+import Seven.CrownLowerBand90_91
+
+namespace SuperpermLowerBounds.Seven.Paid
+open T5901J T5901 Mixed
+
+/-- All 91 parts of the lower half of window 16-23, each closed by the search named in its module. -/
+theorem lowerB : ThreeCov 91 (lowerScalar 16 23 10 [(0,9,13),(0,15,7)]) (rideLower 16 23 10 [(0,9,13),(0,15,7)]) (fuseLower 16 23 10 [(0,9,13),(0,15,7)]) := by
+  have z : Upto 0 (lowerScalar 16 23 10 [(0,9,13),(0,15,7)]) (rideLower 16 23 10 [(0,9,13),(0,15,7)]) (crownLower 16 23 10 [(0,9,13),(0,15,7)]) := Upto.zero _ _ _
+  have h := (z
+    |>.fuse crownLower_0_1
+    |>.fuse crownLower_1_2
+    |>.fuse crownLower_2_3
+    |>.fuse crownLower_3_4
+    |>.fuse crownLower_4_5
+    |>.fuse crownLower_5_6
+    |>.fuse crownLower_6_7
+    |>.fuse crownLower_7_8
+    |>.fuse crownLower_8_9
+    |>.fuse crownLower_9_10
+    |>.fuse crownLower_10_11
+    |>.fuse crownLower_11_12
+    |>.fuse crownLower_12_13
+    |>.fuse crownLower_13_14
+    |>.fuse crownLower_14_15
+    |>.fuse crownLower_15_16
+    |>.fuse crownLower_16_17
+    |>.fuse crownLower_17_18
+    |>.fuse crownLower_18_19
+    |>.fuse crownLower_19_20
+    |>.fuse crownLower_20_21
+    |>.fuse crownLower_21_22
+    |>.fuse crownLower_22_23
+    |>.fuse crownLower_23_24
+    |>.fuse crownLower_24_25
+    |>.fuse crownLower_25_26
+    |>.fuse crownLower_26_27
+    |>.fuse crownLower_27_28
+    |>.fuse crownLower_28_29
+    |>.fuse crownLower_29_30
+    |>.fuse crownLower_30_31
+    |>.fuse crownLower_31_32
+    |>.fuse crownLower_32_33
+    |>.fuse crownLower_33_34
+    |>.fuse crownLower_34_35
+    |>.fuse crownLower_35_36
+    |>.fuse crownLower_36_37
+    |>.fuse crownLower_37_38
+    |>.fuse crownLower_38_39
+    |>.fuse crownLower_39_40
+    |>.fuse crownLower_40_41
+    |>.fuse crownLower_41_42
+    |>.fuse crownLower_42_43
+    |>.fuse crownLower_43_44
+    |>.fuse crownLower_44_45
+    |>.fuse crownLower_45_46
+    |>.fuse crownLower_46_47
+    |>.fuse crownLower_47_48
+    |>.fuse crownLower_48_49
+    |>.fuse crownLower_49_52
+    |>.fuse crownLower_52_53
+    |>.fuse crownLower_53_54
+    |>.fuse crownLower_54_55
+    |>.fuse crownLower_55_57
+    |>.fuse crownLower_57_58
+    |>.fuse crownLower_58_59
+    |>.fuse crownLower_59_61
+    |>.fuse crownLower_61_62
+    |>.fuse crownLower_62_63
+    |>.fuse crownLower_63_65
+    |>.fuse crownLower_65_66
+    |>.fuse crownLower_66_67
+    |>.fuse crownLower_67_68
+    |>.fuse crownLower_68_69
+    |>.fuse crownLower_69_70
+    |>.fuse crownLower_70_71
+    |>.fuse crownLower_71_73
+    |>.fuse crownLower_73_75
+    |>.fuse crownLower_75_76
+    |>.fuse crownLower_76_77
+    |>.fuse crownLower_77_78
+    |>.fuse crownLower_78_79
+    |>.fuse crownLower_79_80
+    |>.fuse crownLower_80_81
+    |>.fuse crownLower_81_82
+    |>.fuse crownLower_82_83
+    |>.fuse crownLower_83_84
+    |>.fuse crownLower_84_85
+    |>.fuse crownLower_85_86
+    |>.fuse crownLower_86_87
+    |>.fuse crownLower_87_88
+    |>.fuse crownLower_88_89
+    |>.fuse crownLower_89_90
+    |>.fuse crownLower_90_91)
+  rw [crown_lo] at h
+  exact h
+
+end SuperpermLowerBounds.Seven.Paid

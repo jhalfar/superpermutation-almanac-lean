@@ -1,0 +1,25 @@
+Seven.PaidTests	closedRow fourth fourthRules	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.BoughGate	twigA	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.SplitTests	clipped lowerTest upperTest	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.LowWindows	lowGates lowOptions lowTest	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.FastWindows	rules tightHigh	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.ClaspTests	clasp1 claspParent	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.RidgeTests	ridge1 ridgeParent	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.Six	sixGates sixPart sixRules	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.High	highGates	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.TripleTests	tripleRules	parameters of a search or one call of a compiled search, evaluated once per theorem
+FareGate	fare	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.CrownGate	crownLower	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.RimWindows	rimLow	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.CyclicGate	cyclicUpper	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.Middle	sevenGates sevenPart sevenRules	parameters of a search or one call of a compiled search, evaluated once per theorem
+RimGate	rim rules specs upper	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.RingProfile	ringAt ringProfile	parameters of a search or one call of a compiled search, evaluated once per theorem
+LowerBounds.KTables	TRtab Ttab	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.LastTwo	lastEight lastNine	parameters of a search or one call of a compiled search, evaluated once per theorem
+LowerBounds.PTables	Mtab	parameters of a search or one call of a compiled search, evaluated once per theorem
+Seven.Common	commonRing commonRow	parameters of a search or one call of a compiled search, evaluated once per theorem
+NineGate	nine	parameters of a search or one call of a compiled search, evaluated once per theorem
+DualAudit	*	finite audit over a short list, about 10 CPU seconds without precompiled definitions
+Seven.SeedAtom	*	finite audit over a short list, about 10 CPU seconds without precompiled definitions
+Seven.CyclicHigh	cyclicHigh	parameters of a search or one call of a compiled search, evaluated once per theorem
