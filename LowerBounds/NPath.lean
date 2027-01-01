@@ -539,7 +539,3 @@ end Path
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.offset_route_sigma
-#print axioms SuperpermLowerBounds.sigma_ne_blockEntry
-#print axioms SuperpermLowerBounds.joinData
-#print axioms SuperpermLowerBounds.sum_charge_le

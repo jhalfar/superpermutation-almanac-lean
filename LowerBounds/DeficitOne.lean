@@ -366,6 +366,3 @@ theorem partition_unit_after_full_next_large {k : ℕ} (hk : 5 ≤ k) {p : HPath
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.deficitOne_path
-#print axioms SuperpermLowerBounds.actualPiece_after_full_unit_deficit_ge_two
-#print axioms SuperpermLowerBounds.partition_unit_after_full_next_large

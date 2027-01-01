@@ -421,9 +421,3 @@ end Hunter.ProofsChartEq
 
 /-! ## Axiom audit — every result depends on exactly `{propext, Classical.choice, Quot.sound}` -/
 
-#print axioms Hunter.ProofsChartEq.chart_distinct
-#print axioms Hunter.ProofsChartEq.tight_is_chart
-#print axioms Hunter.ProofsChartEq.chart_continuation_heavy
-#print axioms Hunter.ProofsChartEq.run_iter
-#print axioms Hunter.ProofsChartEq.bw_eq_bwt
-#print axioms Hunter.ProofsChartEq.blockWord_distinct

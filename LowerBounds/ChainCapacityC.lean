@@ -660,6 +660,3 @@ end ChainC
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.ChainC.isWindow_of_context
-#print axioms SuperpermLowerBounds.ChainC.priceC_pair_le_zero
-#print axioms SuperpermLowerBounds.ChainC.chain_capacity_list

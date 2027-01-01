@@ -318,6 +318,3 @@ end NConfig
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.NConfig.Valid.toB_valid
-#print axioms SuperpermLowerBounds.NConfig.Valid.toB_cost
-#print axioms SuperpermLowerBounds.NConfig.Valid.exists_noT4

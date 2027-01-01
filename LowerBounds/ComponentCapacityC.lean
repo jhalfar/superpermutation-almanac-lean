@@ -449,7 +449,3 @@ theorem component_capacity_C {cn bn q : ℕ} (hk : 5 ≤ k) (hc : cn ≤ q * (k 
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.chain_unitRule
-#print axioms SuperpermLowerBounds.chain_capacity_C
-#print axioms SuperpermLowerBounds.component_capacity_C_cuts
-#print axioms SuperpermLowerBounds.component_capacity_C

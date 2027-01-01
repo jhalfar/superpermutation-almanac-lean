@@ -268,13 +268,3 @@ end Path
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.tail_first
-#print axioms SuperpermLowerBounds.first_entry
-#print axioms SuperpermLowerBounds.parent_tail_lt
-#print axioms SuperpermLowerBounds.exists_parent_not_mem
-#print axioms SuperpermLowerBounds.exists_iterate_parent_eq_root
-#print axioms SuperpermLowerBounds.parent_target
-#print axioms SuperpermLowerBounds.entry_weight_two
-#print axioms SuperpermLowerBounds.class_before_tail
-#print axioms SuperpermLowerBounds.door_entries_not_closed
-#print axioms SuperpermLowerBounds.free_junction_entry

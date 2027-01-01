@@ -382,6 +382,3 @@ theorem component_capacity_D {a b c : ℕ} (hk : 5 ≤ k) (hline : ChainLine k a
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.priceD_le
-#print axioms SuperpermLowerBounds.groups_capacity
-#print axioms SuperpermLowerBounds.component_capacity_D

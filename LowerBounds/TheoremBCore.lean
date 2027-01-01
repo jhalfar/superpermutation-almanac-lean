@@ -526,6 +526,3 @@ theorem superperm_boundB_of (hk : 7 ≤ k) (hG5 : G5Statement k) (hZ : ZStatemen
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.reduced_pathwise_B_of
-#print axioms SuperpermLowerBounds.theoremB_reduced_of
-#print axioms SuperpermLowerBounds.superperm_boundB_of

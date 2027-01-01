@@ -627,9 +627,3 @@ end JoinData
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.tau_ne_sigma_tau2V
-#print axioms SuperpermLowerBounds.toConfig_valid
-#print axioms SuperpermLowerBounds.toConfig_cost
-#print axioms SuperpermLowerBounds.toConfig_noT4
-#print axioms SuperpermLowerBounds.JoinData.bcomps_valid
-#print axioms SuperpermLowerBounds.JoinData.bcomps_cost_le

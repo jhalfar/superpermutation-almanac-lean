@@ -488,12 +488,3 @@ end Path
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.exists_block
-#print axioms SuperpermLowerBounds.block_unique
-#print axioms SuperpermLowerBounds.free_junction_shape
-#print axioms SuperpermLowerBounds.free_junction_rows
-#print axioms SuperpermLowerBounds.card_components_eq
-#print axioms SuperpermLowerBounds.existsUnique_target
-#print axioms SuperpermLowerBounds.existsUnique_not_source
-#print axioms SuperpermLowerBounds.budget
-#print axioms SuperpermLowerBounds.coverage_bound

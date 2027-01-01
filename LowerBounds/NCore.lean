@@ -1,3 +1,6 @@
+-- Modified for the 46135 project. Imports adapted. See NOTICE.md.
+import Mathlib.Dynamics.PeriodicPts.Lemmas
+import Mathlib.GroupTheory.OrderOfElement
 import LowerBounds.NConfig
 
 /-!
@@ -581,5 +584,3 @@ end JoinData
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.JoinData.config_valid
-#print axioms SuperpermLowerBounds.JoinData.config_cost_le

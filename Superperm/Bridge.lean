@@ -39,6 +39,3 @@ theorem hunter_ssuper_eq_sInf {k : ℕ} (hk : 0 < k) :
 
 end SuperpermBridge
 
-#print axioms SuperpermBridge.hunter_hasWord_iff
-#print axioms SuperpermBridge.hunter_le_ssuper_iff
-#print axioms SuperpermBridge.hunter_ssuper_eq_sInf

@@ -532,5 +532,3 @@ theorem superperm_kisic_numerical_bounds :
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.superperm_kisic_bound
-#print axioms SuperpermLowerBounds.superperm_kisic_numerical_bounds

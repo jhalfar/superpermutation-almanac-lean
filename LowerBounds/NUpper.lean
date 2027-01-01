@@ -983,10 +983,3 @@ theorem exists_optimal_stdConfig (hk : 5 ≤ k) :
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.NConfig.Valid.factorial_le_cost
-#print axioms SuperpermLowerBounds.exists_optimal_stdConfig
-#print axioms SuperpermLowerBounds.BValid.exists_ham
-#print axioms SuperpermLowerBounds.NConfig.Valid.exists_ham
-#print axioms SuperpermLowerBounds.NConfig.Valid.exists_word
-#print axioms SuperpermLowerBounds.no_stdConfig_iff
-#print axioms SuperpermLowerBounds.no_stdConfig_noT4_iff

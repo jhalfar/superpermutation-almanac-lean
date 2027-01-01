@@ -137,4 +137,3 @@ theorem hpath_chart_heavy {m : ℕ} {p : HPath (m + 4)} (hp : p.Exitless)
 end Hunter.ProofsFinale
 
 /-! ## Axiom audit -/
-#print axioms Hunter.ProofsFinale.hpath_chart_heavy

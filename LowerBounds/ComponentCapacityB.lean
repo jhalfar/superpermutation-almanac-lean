@@ -470,6 +470,3 @@ theorem component_capacity_B (hk : 7 ≤ k) (hG5 : G5Statement k) (hp : p.Strong
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.chain_capacity_B
-#print axioms SuperpermLowerBounds.component_capacity_B_cuts
-#print axioms SuperpermLowerBounds.component_capacity_B

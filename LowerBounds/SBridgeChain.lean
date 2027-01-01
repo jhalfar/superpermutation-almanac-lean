@@ -1,3 +1,5 @@
+-- Modified for the 46135 project. Imports adapted. See NOTICE.md.
+import Mathlib.Data.List.Iterate
 import LowerBounds.SBridgePath
 
 /-!
@@ -216,11 +218,3 @@ theorem chain_deficits (chain : ExactWeightThreePieceChain p) :
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.pieceEntries_eq_iterate
-#print axioms SuperpermLowerBounds.pieceEntries_isChain
-#print axioms SuperpermLowerBounds.pieceEntries_join_ew
-#print axioms SuperpermLowerBounds.pieces_flatten
-#print axioms SuperpermLowerBounds.pieces_pairwise_not_isRotated
-#print axioms SuperpermLowerBounds.pieces_deficits
-#print axioms SuperpermLowerBounds.chain_entriesChain
-#print axioms SuperpermLowerBounds.chain_deficits

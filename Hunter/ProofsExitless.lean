@@ -1,3 +1,5 @@
+-- Modified for the 46135 project. Imports adapted. See NOTICE.md.
+import Mathlib.Data.Nat.Factorization.Basic
 /-
 Copyright (c) 2026 Uku Raudvere. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.

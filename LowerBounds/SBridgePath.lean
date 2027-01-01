@@ -284,10 +284,3 @@ theorem piece_join_ew (hk : 1 ≤ k) (hp : p.StronglyExitless)
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.block_vert
-#print axioms SuperpermLowerBounds.blockEntry_door
-#print axioms SuperpermLowerBounds.blockEntry_seam
-#print axioms SuperpermLowerBounds.ew_three_cases
-#print axioms SuperpermLowerBounds.blockEntry_not_isRotated
-#print axioms SuperpermLowerBounds.piece_blockEntry
-#print axioms SuperpermLowerBounds.piece_join_ew

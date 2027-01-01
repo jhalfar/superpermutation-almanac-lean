@@ -305,9 +305,3 @@ end NConfig
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.tau2V_period
-#print axioms SuperpermLowerBounds.NConfig.Valid.len_le
-#print axioms SuperpermLowerBounds.NConfig.Valid.slot_not_own
-#print axioms SuperpermLowerBounds.NConfig.Valid.w0_two
-#print axioms SuperpermLowerBounds.NConfig.Valid.free_attachment
-#print axioms SuperpermLowerBounds.NConfig.Valid.attachment_cost_one

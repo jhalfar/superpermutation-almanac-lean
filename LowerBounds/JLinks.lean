@@ -306,11 +306,3 @@ end Path
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.offset_rho_step
-#print axioms SuperpermLowerBounds.wt_eq_of_offset
-#print axioms SuperpermLowerBounds.link_offset
-#print axioms SuperpermLowerBounds.theoremL
-#print axioms SuperpermLowerBounds.theoremL_eq
-#print axioms SuperpermLowerBounds.route_length_le
-#print axioms SuperpermLowerBounds.junctionCost_eq
-#print axioms SuperpermLowerBounds.junctionCost_eq_zero_iff

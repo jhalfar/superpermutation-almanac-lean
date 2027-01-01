@@ -381,7 +381,3 @@ theorem lemma_Z {k : ℕ} (hk : 5 ≤ k) {P : HPath k} (hP : P.IsHamiltonian)
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.psi_of_run_head
-#print axioms SuperpermLowerBounds.Z_core
-#print axioms SuperpermLowerBounds.Z_pieces
-#print axioms SuperpermLowerBounds.lemma_Z

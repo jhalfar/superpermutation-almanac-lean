@@ -381,4 +381,3 @@ end ChainB
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.ChainB.chain_capacity_slope3

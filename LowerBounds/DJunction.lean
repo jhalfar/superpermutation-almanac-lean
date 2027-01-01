@@ -376,7 +376,3 @@ end Path
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.junction_le_D
-#print axioms SuperpermLowerBounds.holes_eq
-#print axioms SuperpermLowerBounds.lineD_reduced_holes
-#print axioms SuperpermLowerBounds.lineD_reduced

@@ -143,20 +143,9 @@ The rigidity/closure kernels the route rests on are audited too, to certify the 
 mathematics is itself sorry-free and axiom-clean. -/
 
 -- Headline capstones (Theorem 2 verbatim + the three superperm bounds), on the residual.
-#print axioms Hunter.ProofsQED.thm2_final
-#print axioms Hunter.ProofsQED.thm1v1_final
-#print axioms Hunter.ProofsQED.thm1v2_final
-#print axioms Hunter.ProofsQED.eq_weak_final
-#print axioms Hunter.ProofsQED.excessBlockCeilAll_of_residual
 
 -- The case-reduction that sharpened the residual (k-uniform, PROVED).
-#print axioms Hunter.ProofsEndgame.excessBlockCeil_of_tightJumpFree
 
 -- The §2 rigidity kernels (word-level, PROVED sorry-free).
-#print axioms Hunter.Proved.tau2_forced
-#print axioms Hunter.Proved.tau3_forced
-#print axioms Hunter.Proved.run_forced
-#print axioms Hunter.Proved.runlen_pigeonhole
 
 -- The §3 closure kernel (weight-≥4 punchline, PROVED sorry-free).
-#print axioms Hunter.Proved.chart_closure

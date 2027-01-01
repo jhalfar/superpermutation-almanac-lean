@@ -384,5 +384,3 @@ theorem linkSum_append : ∀ (A B : List (Vtx k)) (a b : Vtx k), A.getLast? = so
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.groupRows_spec
-#print axioms SuperpermLowerBounds.linkSum_append

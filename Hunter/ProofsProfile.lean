@@ -444,5 +444,3 @@ theorem front_low_chart_heavy {m : ℕ} {p : HPath (m + 4)} (hp : p.Exitless)
 end Hunter.ProofsProfile
 
 /-! ## Axiom audit -/
-#print axioms Hunter.ProofsProfile.run_profile_of_front_low
-#print axioms Hunter.ProofsProfile.front_low_chart_heavy

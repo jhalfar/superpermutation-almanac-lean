@@ -1,9 +1,11 @@
+-- Modified for the 46135 project. Imports adapted. See NOTICE.md.
 /-
 Copyright (c) 2026 Uku Raudvere. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Uku Raudvere
 -/
 import Hunter.Transform
+import Mathlib.Data.Real.Archimedean
 
 /-!
 # The optimisation quantities (Hunter §2.6, §6)

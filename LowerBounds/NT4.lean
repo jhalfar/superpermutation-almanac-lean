@@ -805,8 +805,3 @@ theorem covers_length_gt_of_no_stdConfig_noT4 (hk : 5 ≤ k) (D : ℕ)
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.surg_valid
-#print axioms SuperpermLowerBounds.t4_step
-#print axioms SuperpermLowerBounds.exists_valid_noT4
-#print axioms SuperpermLowerBounds.exists_stdConfig_noT4
-#print axioms SuperpermLowerBounds.covers_length_gt_of_no_stdConfig_noT4

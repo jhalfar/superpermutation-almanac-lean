@@ -1,6 +1,4 @@
--- Changed for Lean 4.35.0 and Mathlib 56a0058 (Almanac batch): a modified copy of Hunter/ProofsGreedy2.lean of github.com/urdvr/superpermutations-hunter (commit d452221, Apache License 2.0).
--- Proof steps only, no statement changed (line numbers of the original): line 366: `show ...[t]'_` is replaced by `change ...[t]'(by simpa using ht)`. The fix follows the compatibility change that Jay Pantone
--- recorded for this file (verification/compatibility.patch of his release of 2026-10-26).
+-- Modified for the 46135 project. Lean 4.35 proof adaptation. See NOTICE.md.
 /-
 Copyright (c) 2026 Uku Raudvere. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -366,7 +364,7 @@ theorem greedyP2_numVerts (hk : 3 ≤ k) {ℓ : ℕ} (hℓ0 : 0 < ℓ) (hℓ : �
 theorem greedyP2_vert (hk : 3 ≤ k) {ℓ : ℕ} (hℓ0 : 0 < ℓ) (hℓ : ℓ ≤ k * (k - 1) * (k - 2)) {t : ℕ}
     (ht : t < ℓ) : (greedyP2 k hk ℓ hℓ0 hℓ).vert t = gV2 k hk t := by
   rw [vert_getElem _ (by rw [greedyP2_numVerts hk hℓ0 hℓ]; exact ht)]
-  change ((List.range ℓ).map (gV2 k hk))[t]'(by simpa using ht) = gV2 k hk t
+  change ((List.range ℓ).map (gV2 k hk))[t]'(by simpa only [List.length_map, List.length_range] using ht) = gV2 k hk t
   rw [List.getElem_map, List.getElem_range]
 
 theorem greedyP2_exitless (hk : 3 ≤ k) {ℓ : ℕ} (hℓ0 : 0 < ℓ)

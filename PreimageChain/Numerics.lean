@@ -1,3 +1,5 @@
+-- Modified for the 46135 project. Imports adapted. See NOTICE.md.
+import Mathlib.Tactic.NormNum.NatFactorial
 import PreimageChain.Layerwise
 import Mathlib.Algebra.Order.Floor.Div
 

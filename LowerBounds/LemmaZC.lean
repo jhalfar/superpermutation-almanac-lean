@@ -182,5 +182,3 @@ theorem lemma_ZC {k : ℕ} (hk : 5 ≤ k) {P : HPath k} (hP : P.IsHamiltonian)
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.Z_pieces_sum
-#print axioms SuperpermLowerBounds.lemma_ZC

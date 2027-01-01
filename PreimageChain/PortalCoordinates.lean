@@ -1,6 +1,5 @@
--- Changed for Lean 4.35.0 and Mathlib 56a0058 (Almanac batch): a modified copy of PreimageChain/PortalCoordinates.lean of github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds (commit 8474c74, Copyright (c) 2026 Xiaolong Liu, CC BY 4.0).
--- Proof steps only, no statement changed (line numbers of the original): line 185: `deriving Fintype` for `PortalOrientation` is replaced by an explicit `Fintype` instance listing the six orientations. The fix follows the compatibility change that Jay Pantone
--- recorded for this file (verification/compatibility.patch of his release of 2026-10-26).
+-- Modified for the 46135 project. Imports and finite enumeration adapted for Lean 4.35. See NOTICE.md.
+import Mathlib.Tactic.DeriveFintype
 import Hunter.ProofsChartEq
 import PreimageChain.PortalGeometry
 
@@ -188,8 +187,8 @@ inductive PortalOrientation where
   deriving DecidableEq
 
 instance : Fintype PortalOrientation where
-  elems := {.mab, .mba, .abm, .amb, .bma, .bam}
-  complete := by intro orientation; cases orientation <;> simp
+  elems := { .mab, .mba, .abm, .amb, .bma, .bam }
+  complete x := by cases x <;> simp
 
 /-- 左端长方向产生的第 `j` 个满片之第 `l` 个实际块词。 -/
 def longRunBlockWord (U : List ℕ) (m a b c j l : ℕ) : List ℕ :=

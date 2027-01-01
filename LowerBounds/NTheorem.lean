@@ -109,8 +109,3 @@ theorem exists_stdConfig_of_covers (hk : 5 ≤ k) {w : List (Fin k)}
 
 end SuperpermLowerBounds
 
-#print axioms SuperpermLowerBounds.stdConfig_valid
-#print axioms SuperpermLowerBounds.stdConfig_cost_le
-#print axioms SuperpermLowerBounds.exists_stdConfig
-#print axioms SuperpermLowerBounds.covers_length_gt_of_no_stdConfig
-#print axioms SuperpermLowerBounds.exists_stdConfig_of_covers
